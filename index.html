@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 6: Tác gia Nguyễn Du – Ngữ văn 11 | E-Learning Tự Học</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather cho chất văn chương cổ điển -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            giaydo: '#FAF7F2',
+            giaydodam: '#F2ECE1',
+            doson: '#8B261D',
+            dosonlight: '#A83227',
+            xanhcham: '#1E4D5C',
+            xanhchamlight: '#2A677A',
+            vangdong: '#B8860B',
+            mucden: '#231F20',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #231F20;
+      background-image: radial-gradient(#e5dec9 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+    }
+    .literary-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E5DEC9;
+      box-shadow: 0 4px 20px -2px rgba(139, 38, 29, 0.06);
+      border-radius: 1rem;
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5CBB8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8B261D;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-base md:text-lg leading-relaxed selection:bg-doson selection:text-white">
+
+  <!-- Toast / Message Box thay thế hoàn toàn alert() -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-xanhcham text-white px-5 py-4 shadow-2xl border border-white/20 transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <i id="toast-icon" class="fa-solid fa-circle-check text-xl text-amber-300 mt-0.5"></i>
+      <div class="text-sm md:text-base font-medium" id="toast-message">Thông báo</div>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận đặt lại bài học -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border-2 border-doson shadow-2xl">
+      <div class="flex items-center gap-3 text-doson mb-3">
+        <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+        <h3 class="text-xl font-bold">Xác nhận làm lại từ đầu?</h3>
+      </div>
+      <p class="text-gray-700 text-base mb-6">
+        Toàn bộ điểm số trắc nghiệm, bài điền khuyết, đoạn văn luyện tập và tiến độ tự học đã lưu sẽ được xóa để em làm lại từ đầu.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl border border-gray-300 font-semibold text-gray-700 hover:bg-gray-100 transition">
+          Hủy bỏ
+        </button>
+        <button onclick="confirmResetAll()" class="px-4 py-2.5 rounded-xl bg-doson text-white font-semibold hover:bg-dosonlight transition">
+          Đồng ý đặt lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER & THANH TIẾN ĐỘ -->
+  <header class="sticky top-0 z-40 bg-giaydo/95 backdrop-blur-md border-b-2 border-doson/20 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Logo & Tiêu đề bài học -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-doson text-white flex items-center justify-center shadow-md shrink-0">
+            <i class="fa-solid fa-feather-pointed text-xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-xanhcham text-white">Ngữ văn 11 • Bài 6</span>
+              <span class="text-xs text-gray-500 hidden sm:inline"><i class="fa-solid fa-floppy-disk text-emerald-600 mr-1"></i>Tự động lưu tiến độ</span>
+            </div>
+            <h1 class="font-serif font-bold text-lg sm:text-xl text-doson leading-tight">
+              Tác gia Nguyễn Du (1765 – 1820)
+            </h1>
+          </div>
+        </div>
+
+        <!-- Bảng điểm nhanh trên Header -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="bg-white border border-amber-300 rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-sm" title="Điểm Trắc nghiệm & Điền khuyết (Tối đa 15 điểm)">
+            <i class="fa-solid fa-star text-amber-500"></i>
+            <div class="text-xs sm:text-sm">
+              <span class="text-gray-500 hidden md:inline">Luyện tập: </span>
+              <strong id="header-quiz-score" class="text-doson font-extrabold">0</strong><span class="text-gray-500">/15đ</span>
+            </div>
+          </div>
+          <div class="bg-white border border-xanhcham/30 rounded-xl px-3 py-1.5 flex items-center gap-2 shadow-sm" title="Điểm Tự đánh giá Rubric bài viết (Tối đa 10 điểm)">
+            <i class="fa-solid fa-pen-nib text-xanhcham"></i>
+            <div class="text-xs sm:text-sm">
+              <span class="text-gray-500 hidden md:inline">Bài viết: </span>
+              <strong id="header-rubric-score" class="text-xanhcham font-extrabold">0</strong><span class="text-gray-500">/10đ</span>
+            </div>
+          </div>
+          <button onclick="openResetModal()" class="p-2.5 rounded-xl bg-white border border-gray-300 text-gray-600 hover:text-doson hover:border-doson transition" title="Làm lại toàn bộ bài học">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh tiến độ tổng thể -->
+      <div class="mt-3">
+        <div class="flex justify-between items-center text-xs font-semibold text-gray-600 mb-1">
+          <span>Tiến độ hoàn thành bài học tự học</span>
+          <span id="progress-percent" class="text-doson font-bold">0% (0/15 nhiệm vụ)</span>
+        </div>
+        <div class="w-full h-2.5 bg-giaydodam rounded-full overflow-hidden border border-amber-900/10">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-doson via-amber-600 to-xanhcham transition-all duration-500 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Thanh điều hướng 5 chặng học tập -->
+      <nav aria-label="Điều hướng 5 chặng học tập" class="mt-3 flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <button onclick="switchStage(1)" id="nav-btn-1" class="stage-tab shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition border">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs bg-white/20">1</span>
+          <span>Khởi động</span>
+          <span id="badge-stage-1" class="text-xs px-1.5 py-0.5 rounded-full bg-black/10">0/3</span>
+        </button>
+        <button onclick="switchStage(2)" id="nav-btn-2" class="stage-tab shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition border">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs bg-black/10">2</span>
+          <span>Tri thức & Tiểu sử</span>
+          <span id="badge-stage-2" class="text-xs px-1.5 py-0.5 rounded-full bg-black/10">0/7</span>
+        </button>
+        <button onclick="switchStage(3)" id="nav-btn-3" class="stage-tab shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition border">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs bg-black/10">3</span>
+          <span>Sự nghiệp sáng tác</span>
+          <span id="badge-stage-3" class="text-xs px-1.5 py-0.5 rounded-full bg-black/10">0/4</span>
+        </button>
+        <button onclick="switchStage(4)" id="nav-btn-4" class="stage-tab shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition border">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs bg-black/10">4</span>
+          <span>Luyện tập viết</span>
+          <span id="badge-stage-4" class="text-xs px-1.5 py-0.5 rounded-full bg-black/10">0/1</span>
+        </button>
+        <button onclick="switchStage(5)" id="nav-btn-5" class="stage-tab shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition border">
+          <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs bg-black/10">5</span>
+          <span>Vận dụng & Tổng kết</span>
+          <i class="fa-solid fa-award text-xs"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="max-w-5xl mx-auto px-4 py-6 md:py-8">
+
+    <!-- Thông tin học sinh (tùy chọn lưu để xuất phiếu báo cáo) -->
+    <div class="literary-card p-4 mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-gradient-to-r from-white to-giaydodam/60">
+      <div class="flex items-center gap-2.5 text-xanhcham font-semibold text-sm md:text-base">
+        <i class="fa-solid fa-user-graduate text-lg"></i>
+        <span>Hồ sơ học sinh tự học:</span>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 flex-1 sm:max-w-lg">
+        <input type="text" id="student-name" oninput="saveStudentInfo()" placeholder="Nhập Họ và tên học sinh..." class="w-full px-3.5 py-2 rounded-xl border border-amber-900/20 bg-white text-sm md:text-base focus:outline-none focus:border-doson" />
+        <input type="text" id="student-class" oninput="saveStudentInfo()" placeholder="Lớp (VD: 11A1)" class="w-full sm:w-36 px-3.5 py-2 rounded-xl border border-amber-900/20 bg-white text-sm md:text-base focus:outline-none focus:border-doson" />
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CHẶNG 1: KHỞI ĐỘNG                                        -->
+    <!-- ========================================================= -->
+    <section id="stage-1" class="stage-section fade-in space-y-6">
+      <!-- Banner Chặng 1 -->
+      <div class="rounded-2xl bg-gradient-to-br from-doson to-[#681912] text-white p-6 md:p-8 shadow-lg relative overflow-hidden">
+        <div class="relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold uppercase tracking-wider mb-2">
+            Chặng 01 • Khởi động (3 điểm)
+          </span>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold mb-2">
+            Thử thách Đố Kiều – Lẩy Kiều & Bẫy Tin Số
+          </h2>
+          <p class="text-amber-50/90 text-base md:text-lg max-w-3xl">
+            Khám phá sức sống mãnh liệt của <em>Truyện Kiều</em> trong đời sống văn hóa dân tộc và rèn luyện tư duy phản biện trước những thông tin sai lệch trên không gian mạng.
+          </p>
+        </div>
+        <i class="fa-solid fa-scroll text-white/10 text-8xl absolute -bottom-3 right-5"></i>
+      </div>
+
+      <!-- Câu 1.1: Đố Kiều -->
+      <div class="literary-card p-6 md:p-7">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 rounded-lg bg-doson/10 text-doson font-bold text-sm">01. Đố Kiều (1 điểm)</span>
+          <span id="status-q1_1" class="text-sm font-semibold text-gray-400">Chưa hoàn thành</span>
+        </div>
+        <h3 class="font-bold text-lg md:text-xl text-mucden mb-3">
+          Hai câu thơ sau đây của Nguyễn Du miêu tả nhân vật và khoảnh khắc nào trong <em>Truyện Kiều</em>?
+        </h3>
+        <blockquote class="border-l-4 border-doson bg-giaydo p-4 rounded-r-xl font-serif italic text-lg md:text-xl text-doson my-4">
+          “Người đâu gặp gỡ làm chi,<br/>
+          Trăm năm biết có duyên gì hay không?”
+        </blockquote>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="options-q1_1">
+          <button onclick="answerMCQ('q1_1', 0)" class="mcq-btn text-left p-4 rounded-xl border-2 border-gray-200 hover:border-xanhcham transition flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-giaydodam text-mucden font-bold flex items-center justify-center shrink-0 text-sm">A</span>
+            <span>Thúy Kiều tự vấn lòng mình ngay sau buổi du xuân tiết Thanh minh gặp gỡ Kim Trọng.</span>
+          </button>
+          <button onclick="answerMCQ('q1_1', 1)" class="mcq-btn text-left p-4 rounded-xl border-2 border-gray-200 hover:border-xanhcham transition flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-giaydodam text-mucden font-bold flex items-center justify-center shrink-0 text-sm">B</span>
+            <span>Thúy Vân trách móc Kim Trọng vì đã làm xáo trộn cuộc sống êm đềm của gia đình.</span>
+          </button>
+          <button onclick="answerMCQ('q1_1', 2)" class="mcq-btn text-left p-4 rounded-xl border-2 border-gray-200 hover:border-xanhcham transition flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-giaydodam text-mucden font-bold flex items-center justify-center shrink-0 text-sm">C</span>
+            <span>Thúy Kiều than thở khi bị Mã Giám Sinh đưa về lầu xanh của Tú Bà.</span>
+          </button>
+          <button onclick="answerMCQ('q1_1', 3)" class="mcq-btn text-left p-4 rounded-xl border-2 border-gray-200 hover:border-xanhcham transition flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-giaydodam text-mucden font-bold flex items-center justify-center shrink-0 text-sm">D</span>
+            <span>Từ Hải băn khoăn trong lần đầu tiên gặp gỡ Thúy Kiều ở chốn lầu xanh.</span>
+          </button>
+        </div>
+        <div id="feedback-q1_1" class="hidden mt-4 p-4 rounded-xl text-sm md:text-base"></div>
+      </div>
+
+      <!-- Câu 1.2: Nhận diện Lẩy Kiều ngoại giao -->
+      <div class="literary-card p-6 md:p-7">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 rounded-lg bg-xanhcham/10 text-xanhcham font-bold text-sm">02. Nhận diện Lẩy Kiều ngoại giao (1 điểm)</span>
+          <span id="status-q1_2" class="text-sm font-semibold text-gray-400">Chưa hoàn thành</span>
+        </div>
+        <h3 class="font-bold text-lg md:text-xl text-mucden mb-3">
+          Trong nhiều sự kiện đối ngoại cấp cao của Việt Nam và quốc tế, các nguyên thủ thường lẩy hai câu Kiều:
+        </h3>
+        <blockquote class="border-l-4 border-xanhcham bg-giaydo p-4 rounded-r-xl font-serif italic text-lg md:text-xl text-xanhcham my-4">
+          “Trời còn để có hôm nay,<br/>
+          Tan sương đầu ngõ vén mây giữa trời.”
+        </blockquote>
+        <p class="font-semibold text-gray-700 mb-3">Thông điệp đối thoại nào được gửi gắm qua hai câu Kiều này?</p>
+        <div class="grid grid-cols-1 gap-3" id="options-q1_2">
+          <button onclick="answerMCQ('q1_2', 0)" class="mcq-btn text-left p-4 rounded-xl border-2 border-gray-200 hover:border-xanhcham transition flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-giaydodam text-mucden font-bold flex items-center justify-center shrink-0 text-sm">A</span>
+            <span>Dự báo thời tiết thuận lợi cho các chuyến công du ngoại giao mùa xuân.</span>
+          </button>
+          <button onclick="answerMCQ('q1_2', 1)" class="mcq-btn text-left p-4 rounded-xl border-2 border-gray-200 hover:border-xanhcham transition flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-giaydodam text-mucden font-bold flex items-center justify-center shrink-0 text-sm">B</span>
+            <span>Khép lại quá khứ thăng trầm, mở ra kỷ nguyên hòa giải, hợp tác tươi sáng và tin cậy giữa các dân tộc.</span>
+          </button>
+          <button onclick="answerMCQ('q1_2', 2)" class="mcq-btn text-left p-4 rounded-xl border-2 border-gray-200 hover:border-xanhcham transition flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-giaydodam text-mucden font-bold flex items-center justify-center shrink-0 text-sm">C</span>
+            <span>Thể hiện nỗi buồn chia ly, tiếc nuối những ngày tháng đã qua không thể trở lại.</span>
+          </button>
+        </div>
+        <div id="feedback-q1_2" class="hidden mt-4 p-4 rounded-xl text-sm md:text-base"></div>
+      </div>
+
+      <!-- Câu 1.3: Sức sống Kiều và Bẫy tin số -->
+      <div class="literary-card p-6 md:p-7 border-2 border-amber-400/50">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-sm">
+            <i class="fa-solid fa-shield-halved mr-1"></i>03. Sức sống Kiều và Bẫy tin số (1 điểm)
+          </span>
+          <span id="status-q1_3" class="text-sm font-semibold text-gray-400">Chưa hoàn thành</span>
+        </div>
+        <h3 class="font-bold text-lg md:text-xl text-mucden mb-3">
+          Làm thế nào giải mã tầm vóc thiên tài Nguyễn Du giữa biển thông tin số đa chiều?
+        </h3>
+        <div class="bg-red-50 border border-red-200 rounded-xl p-4 my-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-doson mb-1">
+            <i class="fa-solid fa-triangle-exclamation mr-1"></i>Ý kiến gây tranh luận trên mạng xã hội:
+          </div>
+          <p class="font-serif italic text-gray-800 text-base md:text-lg">
+            “Truyện Kiều thực chất chỉ là bản dịch từ Kim Vân Kiều truyện, Nguyễn Du không có nhiều sáng tạo riêng.”
+          </p>
+        </div>
+        <p class="font-semibold text-gray-700 mb-3">Đâu là phản biện học thuật chính xác nhất trước nhận định này?</p>
+        <div class="grid grid-cols-1 gap-3" id="options-q1_3">
+          <button onclick="answerMCQ('q1_3', 0)" class="mcq-btn text-left p-4 rounded-xl border-2 border-gray-200 hover:border-xanhcham transition flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-giaydodam text-mucden font-bold flex items-center justify-center shrink-0 text-sm">A</span>
+            <span>Đúng một phần vì Nguyễn Du giữ nguyên toàn bộ tên nhân vật, địa danh và kết thúc có hậu giống hệt truyện Trung Quốc.</span>
+          </button>
+          <button onclick="answerMCQ('q1_3', 1)" class="mcq-btn text-left p-4 rounded-xl border-2 border-gray-200 hover:border-xanhcham transition flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-giaydodam text-mucden font-bold flex items-center justify-center shrink-0 text-sm">B</span>
+            <span>Sai hoàn toàn vì Nguyễn Du tự sáng tác 100% cốt truyện, không hề tiếp thu bất cứ tác phẩm nào của nước ngoài.</span>
+          </button>
+          <button onclick="answerMCQ('q1_3', 2)" class="mcq-btn text-left p-4 rounded-xl border-2 border-gray-200 hover:border-xanhcham transition flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-giaydodam text-mucden font-bold flex items-center justify-center shrink-0 text-sm">C</span>
+            <span>Sai lầm: Nguyễn Du chỉ mượn khung cốt truyện, còn toàn bộ chiều sâu nhân đạo, nghệ thuật miêu tả nội tâm, ngôn ngữ lục bát dân tộc và kết cấu bi kịch đều là sáng tạo thiên tài của ông.</span>
+          </button>
+        </div>
+        <div id="feedback-q1_3" class="hidden mt-4 p-4 rounded-xl text-sm md:text-base"></div>
+      </div>
+
+      <!-- Nút chuyển chặng -->
+      <div class="flex justify-end pt-2">
+        <button onclick="switchStage(2)" class="px-6 py-3 rounded-xl bg-xanhcham text-white font-bold hover:bg-xanhchamlight transition shadow-md flex items-center gap-2">
+          <span>Tiếp tục sang Chặng 2: Tri thức & Tiểu sử</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHẶNG 2: HÌNH THÀNH KIẾN THỨC (TRI THỨC, TIỂU SỬ & SỐ)    -->
+    <!-- ========================================================= -->
+    <section id="stage-2" class="stage-section hidden fade-in space-y-6">
+      <!-- Banner Chặng 2 -->
+      <div class="rounded-2xl bg-gradient-to-br from-xanhcham to-[#13333D] text-white p-6 md:p-8 shadow-lg relative overflow-hidden">
+        <div class="relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold uppercase tracking-wider mb-2">
+            Chặng 02 • Hình thành kiến thức (7 điểm)
+          </span>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold mb-2">
+            Tri thức Ngữ văn, Tiểu sử Nguyễn Du & Thẩm định học liệu số
+          </h2>
+          <p class="text-sky-100/90 text-base md:text-lg max-w-3xl">
+            Nắm vững nền tảng thể loại văn học trung đại, hành trình cuộc đời đầy bão giông của Đại thi hào và thực hành kiểm chứng thông tin số chuẩn xác.
+          </p>
+        </div>
+        <i class="fa-solid fa-landmark text-white/10 text-8xl absolute -bottom-3 right-5"></i>
+      </div>
+
+      <!-- Phần A: Tri thức Ngữ văn -->
+      <div class="literary-card p-6 md:p-7">
+        <h3 class="font-serif text-xl md:text-2xl font-bold text-doson mb-4 flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-doson text-white flex items-center justify-center text-sm font-sans">A</span>
+          <span>Tri thức Ngữ văn cốt lõi</span>
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Thẻ 1 -->
+          <div class="bg-giaydo rounded-2xl p-5 border border-amber-900/15">
+            <h4 class="font-bold text-lg text-xanhcham mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-globe"></i>
+              <span>1. Giao lưu và sáng tạo trong VHTĐ Việt Nam</span>
+            </h4>
+            <ul class="space-y-2.5 text-gray-800">
+              <li class="flex items-start gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-doson/10 text-doson font-bold text-xs mt-1 shrink-0">Tiếp biến</span>
+                <span>Chọn lọc tinh hoa văn hóa, văn học Trung Hoa, Ấn Độ (đề tài, thi liệu, thể loại).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-xanhcham/10 text-xanhcham font-bold text-xs mt-1 shrink-0">Việt hóa</span>
+                <span>Sáng tạo lại nội dung và hình thức để phù hợp tâm hồn, bản sắc dân tộc Việt Nam.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-amber-200/60 text-amber-900 font-bold text-xs mt-1 shrink-0">Dấu ấn</span>
+                <span>Nâng tầm ngôn ngữ và khẳng định vị thế văn học dân tộc (đỉnh cao là chữ Nôm và lục bát).</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Thẻ 2 -->
+          <div class="bg-giaydo rounded-2xl p-5 border border-amber-900/15">
+            <h4 class="font-bold text-lg text-xanhcham mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-book-open"></i>
+              <span>2. Đặc trưng Truyện thơ Nôm</span>
+            </h4>
+            <ul class="space-y-2.5 text-gray-800">
+              <li class="flex items-start gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-doson/10 text-doson font-bold text-xs mt-1 shrink-0">Phân loại</span>
+                <span>Hai dòng chính: <strong>Truyện thơ Nôm bình dân</strong> (khuyết danh) và <strong>Truyện thơ Nôm bác học</strong> (có tên tác giả, trau chuốt nghệ thuật).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-xanhcham/10 text-xanhcham font-bold text-xs mt-1 shrink-0">Kết cấu</span>
+                <span>Mô hình 3 phần truyền thống: <strong>Gặp gỡ – Chia li – Đoàn tụ</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-amber-200/60 text-amber-900 font-bold text-xs mt-1 shrink-0">Nhân vật</span>
+                <span>Bước chuyển nghệ thuật vĩ đại: từ nhân vật <em>loại hình</em> (hành động bên ngoài) sang <em>khám phá chiều sâu nội tâm</em>.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phần B: Tiểu sử Nguyễn Du -->
+      <div class="literary-card p-6 md:p-7 space-y-6">
+        <h3 class="font-serif text-xl md:text-2xl font-bold text-doson flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-doson text-white flex items-center justify-center text-sm font-sans">B</span>
+          <span>Tiểu sử Đại thi hào Nguyễn Du (1765 – 1820)</span>
+        </h3>
+
+        <!-- 3 yếu tố nền tảng: Thời đại - Gia đình - Quê hương -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-red-50/60 border border-doson/20">
+            <div class="w-10 h-10 rounded-xl bg-doson text-white flex items-center justify-center mb-3">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h4 class="font-bold text-lg text-doson mb-2">1. Bối cảnh thời đại</h4>
+            <p class="text-sm md:text-base text-gray-700 mb-2">
+              Sống trong giai đoạn lịch sử đầy biến động dữ dội cuối thế kỉ XVIII – đầu thế kỉ XIX:
+            </p>
+            <ul class="text-sm space-y-1 text-gray-700 list-disc pl-4">
+              <li>Nội chiến Trịnh – Nguyễn, chế độ phong kiến khủng hoảng trầm trọng.</li>
+              <li>Bão táp khởi nghĩa nông dân Tây Sơn quét sạch các tập đoàn phong kiến.</li>
+              <li>Năm 1802, triều Nguyễn thiết lập, thống nhất đất nước.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-sky-50/60 border border-xanhcham/20">
+            <div class="w-10 h-10 rounded-xl bg-xanhcham text-white flex items-center justify-center mb-3">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <h4 class="font-bold text-lg text-xanhcham mb-2">2. Gia đình dòng họ</h4>
+            <p class="text-sm md:text-base text-gray-700 mb-2">
+              Xuất thân trong dòng họ <strong>Nguyễn Tiên Điền</strong> đại quý tộc, danh giá bậc nhất đương thời với 2 truyền thống lớn:
+            </p>
+            <ul class="text-sm space-y-1 text-gray-700 list-disc pl-4">
+              <li><strong>Truyền thống khoa bảng:</strong> Cha là Nguyễn Nghiễm làm tới chức Tể tướng; anh cùng cha khác mẹ là Nguyễn Khản làm quan to triều Lê – Trịnh.</li>
+              <li><strong>Truyền thống văn hóa, văn học:</strong> Nhiều người trong họ là nhà thơ, nhà văn nổi tiếng.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-500/20">
+            <div class="w-10 h-10 rounded-xl bg-amber-700 text-white flex items-center justify-center mb-3">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <h4 class="font-bold text-lg text-amber-900 mb-2">3. Quê hương hội tụ</h4>
+            <p class="text-sm md:text-base text-gray-700 mb-2">
+              Tiếp nhận tinh hoa văn hóa từ nhiều vùng đất:
+            </p>
+            <ul class="text-sm space-y-1 text-gray-700 list-disc pl-4">
+              <li><strong>Quê cha (Tiên Điền – Hà Tĩnh):</strong> Vùng đất địa linh nhân kiệt, giàu truyền thống hiếu học và dân ca ví giặm.</li>
+              <li><strong>Quê mẹ (Kinh Bắc – Bắc Ninh):</strong> Cái nôi của dân ca quan họ trữ tình, đằm thắm.</li>
+              <li><strong>Nơi sinh & lớn lên (Thăng Long):</strong> Kinh đô ngàn năm văn hiến.</li>
+              <li><em>Ngoài ra còn gắn bó với Thái Bình (quê vợ) và kinh đô Huế.</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Dòng thời gian tương tác 5 cột mốc -->
+        <div class="bg-giaydo rounded-2xl p-5 md:p-6 border border-amber-900/15">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h4 class="font-bold text-lg text-xanhcham">
+              <i class="fa-solid fa-timeline mr-2 text-doson"></i>4. Dòng thời gian tương tác: Cuộc đời giữa bão giông lịch sử
+            </h4>
+            <span class="text-xs text-gray-500 italic">Bấm vào từng cột mốc để khám phá chi tiết</span>
+          </div>
+
+          <!-- Các nút mốc thời gian -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-5" id="timeline-buttons">
+            <button onclick="selectTimeline(0)" class="tl-btn p-3 rounded-xl font-bold text-sm text-center border-2 transition bg-doson text-white border-doson shadow">
+              1765
+            </button>
+            <button onclick="selectTimeline(1)" class="tl-btn p-3 rounded-xl font-bold text-sm text-center border-2 transition bg-white text-mucden border-gray-200 hover:border-doson">
+              1784 – 1788
+            </button>
+            <button onclick="selectTimeline(2)" class="tl-btn p-3 rounded-xl font-bold text-sm text-center border-2 transition bg-white text-mucden border-gray-200 hover:border-doson">
+              1786 – 1796
+            </button>
+            <button onclick="selectTimeline(3)" class="tl-btn p-3 rounded-xl font-bold text-sm text-center border-2 transition bg-white text-mucden border-gray-200 hover:border-doson">
+              1802 – 1813
+            </button>
+            <button onclick="selectTimeline(4)" class="tl-btn p-3 rounded-xl font-bold text-sm text-center border-2 transition bg-white text-mucden border-gray-200 hover:border-doson col-span-2 sm:col-span-1">
+              1820
+            </button>
+          </div>
+
+          <!-- Nội dung hiển thị của mốc thời gian -->
+          <div id="timeline-display" class="bg-white rounded-xl p-5 border border-amber-900/15 shadow-sm">
+            <div class="flex items-center gap-3 mb-2">
+              <span id="tl-year" class="px-3 py-1 rounded-lg bg-doson text-white font-bold text-sm">Năm 1765</span>
+              <h5 id="tl-title" class="font-bold text-lg text-xanhcham">Khởi đầu nơi kinh kỳ hoa lệ</h5>
+            </div>
+            <p id="tl-desc" class="text-gray-700">
+              Nguyễn Du (tên chữ là <strong>Tố Như</strong>, hiệu là <strong>Thanh Hiên</strong>) sinh tại kinh thành Thăng Long, trong dòng họ đại quý tộc Nguyễn Tiên Điền (Nghi Xuân, Hà Tĩnh). Tuổi thơ sống trong nhung lụa nhưng sớm mồ côi cả cha (năm 10 tuổi) lẫn mẹ (năm 13 tuổi).
+            </p>
+          </div>
+
+          <!-- Nhận xét tổng kết tiểu sử -->
+          <div class="mt-4 p-4 rounded-xl bg-amber-100/70 border-l-4 border-amber-700 text-gray-800 text-sm md:text-base">
+            <strong><i class="fa-solid fa-lightbulb text-amber-700 mr-1.5"></i>Nhận xét cốt lõi:</strong> Nguyễn Du là một tài năng văn học bẩm sinh, có vốn tri thức uyên bác, vốn sống phong phú, một tâm hồn nhạy cảm, sâu sắc, một trái tim mang nặng nỗi thương đời, thương người.
+          </div>
+        </div>
+
+        <!-- Củng cố nhanh: Bài tập điền khuyết 3 câu (Chặng 2) -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 border-2 border-xanhcham/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-lg bg-xanhcham text-white font-bold text-sm">
+              <i class="fa-solid fa-key mr-1"></i>Củng cố nhanh: Bài tập điền khuyết (3 điểm)
+            </span>
+            <span id="status-fill1" class="text-sm font-semibold text-gray-400">0/3 câu đúng</span>
+          </div>
+          <h4 class="font-bold text-lg text-mucden mb-3">Kiểm tra Tri thức Ngữ văn và Tiểu sử</h4>
+
+          <!-- Kho từ gợi ý -->
+          <div class="p-3.5 rounded-xl bg-giaydo border border-amber-900/15 mb-4 flex flex-wrap items-center gap-2">
+            <span class="text-sm font-bold text-doson mr-1">Từ gợi ý:</span>
+            <span class="px-3 py-1 rounded-lg bg-white border border-gray-300 text-sm font-semibold shadow-sm">Chia li</span>
+            <span class="px-3 py-1 rounded-lg bg-white border border-gray-300 text-sm font-semibold shadow-sm">Tố Như</span>
+            <span class="px-3 py-1 rounded-lg bg-white border border-gray-300 text-sm font-semibold shadow-sm">Mười năm gió bụi</span>
+            <span class="px-3 py-1 rounded-lg bg-white border border-gray-300 text-sm font-semibold shadow-sm">Tiên Điền</span>
+          </div>
+
+          <div class="space-y-4 text-base md:text-lg">
+            <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex flex-wrap items-center gap-2">
+              <span>1. Mô hình kết cấu truyện thơ Nôm: Gặp gỡ –</span>
+              <select id="fill1_q1" class="px-3 py-1.5 rounded-lg border-2 border-xanhcham/40 bg-white font-bold text-xanhcham focus:outline-none focus:border-doson">
+                <option value="">-- Chọn từ --</option>
+                <option value="Chia li">Chia li</option>
+                <option value="Tố Như">Tố Như</option>
+                <option value="Mười năm gió bụi">Mười năm gió bụi</option>
+                <option value="Tiên Điền">Tiên Điền</option>
+              </select>
+              <span>– Đoàn tụ.</span>
+              <span id="icon-fill1_q1" class="ml-auto"></span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex flex-wrap items-center gap-2">
+              <span>2. Giai đoạn lưu lạc 1786–1796 của Nguyễn Du gọi là “</span>
+              <select id="fill1_q2" class="px-3 py-1.5 rounded-lg border-2 border-xanhcham/40 bg-white font-bold text-xanhcham focus:outline-none focus:border-doson">
+                <option value="">-- Chọn từ --</option>
+                <option value="Chia li">Chia li</option>
+                <option value="Tố Như">Tố Như</option>
+                <option value="Mười năm gió bụi">Mười năm gió bụi</option>
+                <option value="Tiên Điền">Tiên Điền</option>
+              </select>
+              <span>”.</span>
+              <span id="icon-fill1_q2" class="ml-auto"></span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex flex-wrap items-center gap-2">
+              <span>3. Nguyễn Du có tên chữ là</span>
+              <select id="fill1_q3" class="px-3 py-1.5 rounded-lg border-2 border-xanhcham/40 bg-white font-bold text-xanhcham focus:outline-none focus:border-doson">
+                <option value="">-- Chọn từ --</option>
+                <option value="Chia li">Chia li</option>
+                <option value="Tố Như">Tố Như</option>
+                <option value="Mười năm gió bụi">Mười năm gió bụi</option>
+                <option value="Tiên Điền">Tiên Điền</option>
+              </select>
+              <span>, tên hiệu là Thanh Hiên.</span>
+              <span id="icon-fill1_q3" class="ml-auto"></span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <button onclick="checkFill1()" class="px-5 py-2.5 rounded-xl bg-xanhcham text-white font-bold hover:bg-xanhchamlight transition shadow">
+              <i class="fa-solid fa-check-double mr-1.5"></i>Kiểm tra đáp án
+            </button>
+            <span id="feedback-fill1" class="text-sm md:text-base font-semibold"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phần C: Thực hành Năng lực số 1.2.NC1a - Thẩm định học liệu số -->
+      <div class="literary-card p-6 md:p-7 border-2 border-doson/30 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-xl md:text-2xl font-bold text-doson flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-doson text-white flex items-center justify-center text-sm font-sans">C</span>
+            <span>Thực hành Năng lực số (Chỉ báo 1.2.NC1a): Thẩm định 03 nguồn tư liệu</span>
+          </h3>
+          <span class="px-3 py-1 rounded-full bg-doson/10 text-doson text-xs font-bold">Mỗi nguồn đúng = 1 điểm</span>
+        </div>
+
+        <p class="text-gray-700">
+          Hãy đóng vai nhà nghiên cứu văn học số, áp dụng <strong>Tam giác kiểm chứng</strong> (Tác giả/tổ chức uy tín – Sử liệu gốc – Đối chiếu nguồn hàn lâm) để đánh giá độ tin cậy của 3 trích đoạn sau:
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Nguồn 1 -->
+          <div class="rounded-2xl bg-giaydo p-5 border border-amber-900/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-xanhcham text-white">01. Nguồn Viện Văn học</span>
+                <span id="status-src1" class="text-xs font-bold text-gray-400">Chưa chọn</span>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-gray-200 text-sm italic text-gray-800 my-3">
+                “Đại thi hào Nguyễn Du (1765–1820) để lại khoảng 250 bài thơ chữ Hán. Vào tháng 10 năm 2013, tại kì họp Đại hội đồng lần thứ 37 của UNESCO diễn ra ở Paris, Nghị quyết số 37C/Res.88 đã chính thức vinh danh Đại thi hào Nguyễn Du là Danh nhân văn hóa của nhân loại.”
+                <div class="not-italic text-xs text-gray-500 mt-2 font-semibold">Nguồn: Viện Văn học Việt Nam & Nghị quyết 37C/Res.88-UNESCO</div>
+              </div>
+              <p class="text-sm font-bold text-mucden mb-2">Theo em, tư liệu này có độ tin cậy cao không?</p>
+            </div>
+            <div>
+              <div class="grid grid-cols-2 gap-2" id="options-src1">
+                <button onclick="answerMCQ('src1', 0)" class="mcq-btn py-2.5 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-sm hover:border-xanhcham">A. Có</button>
+                <button onclick="answerMCQ('src1', 1)" class="mcq-btn py-2.5 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-sm hover:border-xanhcham">B. Không</button>
+              </div>
+              <div id="feedback-src1" class="hidden mt-3 p-3 rounded-xl text-xs md:text-sm"></div>
+            </div>
+          </div>
+
+          <!-- Nguồn 2 -->
+          <div class="rounded-2xl bg-giaydo p-5 border border-amber-900/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-amber-700 text-white">02. Nguồn Blog / MXH</span>
+                <span id="status-src2" class="text-xs font-bold text-gray-400">Chưa chọn</span>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-gray-200 text-sm italic text-gray-800 my-3">
+                “Nguyễn Du sống cuộc đời êm đềm tại kinh thành, được UNESCO chính thức vinh danh là danh nhân văn hóa thế giới năm 1965.”
+                <div class="not-italic text-xs text-gray-500 mt-2 font-semibold">Nguồn: Bài đăng ẩn danh, nhóm “Yêu Văn Học Cổ” (1.200 lượt chia sẻ)</div>
+              </div>
+              <p class="text-sm font-bold text-mucden mb-2">Theo em, tư liệu này có độ tin cậy cao không?</p>
+            </div>
+            <div>
+              <div class="grid grid-cols-2 gap-2" id="options-src2">
+                <button onclick="answerMCQ('src2', 0)" class="mcq-btn py-2.5 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-sm hover:border-xanhcham">A. Có</button>
+                <button onclick="answerMCQ('src2', 1)" class="mcq-btn py-2.5 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-sm hover:border-xanhcham">B. Không</button>
+              </div>
+              <div id="feedback-src2" class="hidden mt-3 p-3 rounded-xl text-xs md:text-sm"></div>
+            </div>
+          </div>
+
+          <!-- Nguồn 3 -->
+          <div class="rounded-2xl bg-giaydo p-5 border border-amber-900/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-doson text-white">03. Văn bản AI tạo sinh</span>
+                <span id="status-src3" class="text-xs font-bold text-gray-400">Chưa chọn</span>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-gray-200 text-sm italic text-gray-800 my-3">
+                “Nguyễn Du có tên chữ là Thanh Hiên, tên hiệu là Tố Như. Thời trẻ, ông từng giữ chức quan lớn dưới triều đại Tây Sơn.”
+                <div class="not-italic text-xs text-gray-500 mt-2 font-semibold">Nguồn: Câu trả lời tức thì từ công cụ AI (không kèm nguồn trích dẫn)</div>
+              </div>
+              <p class="text-sm font-bold text-mucden mb-2">Theo em, tư liệu này có độ tin cậy cao không?</p>
+            </div>
+            <div>
+              <div class="grid grid-cols-2 gap-2" id="options-src3">
+                <button onclick="answerMCQ('src3', 0)" class="mcq-btn py-2.5 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-sm hover:border-xanhcham">A. Có</button>
+                <button onclick="answerMCQ('src3', 1)" class="mcq-btn py-2.5 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-sm hover:border-xanhcham">B. Không</button>
+              </div>
+              <div id="feedback-src3" class="hidden mt-3 p-3 rounded-xl text-xs md:text-sm"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng Tam giác kiểm chứng tổng hợp -->
+        <div class="bg-xanhcham/5 rounded-2xl p-5 border border-xanhcham/20">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h4 class="font-bold text-xanhcham text-base md:text-lg">
+              <i class="fa-solid fa-diagram-project mr-2"></i>Bảng đối chiếu Tam giác kiểm chứng (Tác giả uy tín – Sử liệu gốc – Nguồn hàn lâm)
+            </h4>
+            <button onclick="toggleElement('triangle-table')" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-xanhcham text-white hover:bg-xanhchamlight transition">
+              Ẩn / Hiện bảng đối chiếu
+            </button>
+          </div>
+          <div id="triangle-table" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-white rounded-xl overflow-hidden text-sm md:text-base">
+              <thead>
+                <tr class="bg-xanhcham text-white">
+                  <th class="p-3">Nguồn dữ liệu</th>
+                  <th class="p-3">Kết quả đối chiếu sử liệu</th>
+                  <th class="p-3">Độ tin cậy</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                <tr>
+                  <td class="p-3 font-semibold">1. Viện Văn học / UNESCO</td>
+                  <td class="p-3">Khớp ~250 bài thơ Hán, mốc UNESCO vinh danh năm 2013 (Nghị quyết 37C/Res.88).</td>
+                  <td class="p-3"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">Rất cao</span></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">2. Blog / Mạng xã hội</td>
+                  <td class="p-3">Sai đặc điểm cuộc đời (“êm đềm”), nhầm năm sinh 1765 thành mốc vinh danh 1965.</td>
+                  <td class="p-3"><span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs">Rất thấp</span></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">3. Văn bản AI tạo sinh</td>
+                  <td class="p-3">Lỗi “ảo giác AI”: Đảo tên hiệu – tên chữ, bịa đặt việc làm quan triều Tây Sơn.</td>
+                  <td class="p-3"><span class="px-2.5 py-1 rounded-full bg-red-100 text-red-800 font-bold text-xs">Nguy hiểm</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Câu trắc nghiệm Năng lực số 1.2.NC1a -->
+        <div class="bg-giaydo rounded-2xl p-5 border border-amber-900/15">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-3 py-1 rounded-lg bg-doson text-white font-bold text-xs uppercase">Củng cố nhanh: Trắc nghiệm (1.2.NC1a) • 1 điểm</span>
+            <span id="status-q2_nc1a" class="text-sm font-semibold text-gray-400">Chưa hoàn thành</span>
+          </div>
+          <h4 class="font-bold text-lg text-mucden mb-3">
+            Gặp tin mạng nói “Năm 1788, Nguyễn Du làm Tham tụng triều Tây Sơn”, cách kiểm chứng chuẩn xác nhất là gì?
+          </h4>
+          <div class="grid grid-cols-1 gap-2.5" id="options-q2_nc1a">
+            <button onclick="answerMCQ('q2_nc1a', 0)" class="mcq-btn text-left p-3.5 rounded-xl border-2 border-gray-200 bg-white hover:border-xanhcham transition flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-giaydodam font-bold flex items-center justify-center shrink-0 text-sm">A</span>
+              <span>Tin tưởng ngay vì bài viết có giao diện đẹp và nhiều lượt xem.</span>
+            </button>
+            <button onclick="answerMCQ('q2_nc1a', 1)" class="mcq-btn text-left p-3.5 rounded-xl border-2 border-gray-200 bg-white hover:border-xanhcham transition flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-giaydodam font-bold flex items-center justify-center shrink-0 text-sm">B</span>
+              <span>Đối chiếu SGK Ngữ văn 11 và sử liệu chính thống để xác định sai lệch lịch sử.</span>
+            </button>
+            <button onclick="answerMCQ('q2_nc1a', 2)" class="mcq-btn text-left p-3.5 rounded-xl border-2 border-gray-200 bg-white hover:border-xanhcham transition flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-giaydodam font-bold flex items-center justify-center shrink-0 text-sm">C</span>
+              <span>Yêu cầu AI viết lại cho trôi chảy hơn rồi trích dẫn vào bài làm.</span>
+            </button>
+            <button onclick="answerMCQ('q2_nc1a', 3)" class="mcq-btn text-left p-3.5 rounded-xl border-2 border-gray-200 bg-white hover:border-xanhcham transition flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-giaydodam font-bold flex items-center justify-center shrink-0 text-sm">D</span>
+              <span>Đăng câu hỏi lên mạng xã hội để số đông bình chọn đúng hay sai.</span>
+            </button>
+          </div>
+          <div id="feedback-q2_nc1a" class="hidden mt-3 p-3.5 rounded-xl text-sm md:text-base"></div>
+        </div>
+      </div>
+
+      <!-- Điều hướng Chặng 2 -->
+      <div class="flex flex-wrap justify-between gap-3 pt-2">
+        <button onclick="switchStage(1)" class="px-5 py-3 rounded-xl bg-white border border-gray-300 text-gray-700 font-bold hover:bg-gray-100 transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Quay lại Chặng 1</span>
+        </button>
+        <button onclick="switchStage(3)" class="px-6 py-3 rounded-xl bg-xanhcham text-white font-bold hover:bg-xanhchamlight transition shadow-md flex items-center gap-2">
+          <span>Tiếp tục sang Chặng 3: Sự nghiệp sáng tác</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHẶNG 3: SỰ NGHIỆP SÁNG TÁC                               -->
+    <!-- ========================================================= -->
+    <section id="stage-3" class="stage-section hidden fade-in space-y-6">
+      <!-- Banner Chặng 3 -->
+      <div class="rounded-2xl bg-gradient-to-br from-doson via-[#7B2018] to-xanhcham text-white p-6 md:p-8 shadow-lg relative overflow-hidden">
+        <div class="relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold uppercase tracking-wider mb-2">
+            Chặng 03 • Sự nghiệp sáng tác (4 điểm)
+          </span>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold mb-2">
+            Di sản văn chương song ngữ Hán – Nôm & Kiệt tác Truyện Kiều
+          </h2>
+          <p class="text-amber-50/90 text-base md:text-lg max-w-3xl">
+            Khám phá quy mô sáng tác đồ sộ của Nguyễn Du trên cả hai phương diện chữ Hán và chữ Nôm, cùng tầm vóc tư tưởng – nghệ thuật vượt thời đại của <em>Truyện Kiều</em>.
+          </p>
+        </div>
+        <i class="fa-solid fa-brush text-white/10 text-8xl absolute -bottom-3 right-5"></i>
+      </div>
+
+      <!-- 1. Sáng tác chữ Hán -->
+      <div class="literary-card p-6 md:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-xl md:text-2xl font-bold text-doson">
+            1. Sáng tác chữ Hán (Quy mô ~250 bài thơ)
+          </h3>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs">3 thi tập tiêu biểu</span>
+        </div>
+
+        <!-- Biểu đồ trực quan 3 tập thơ chữ Hán -->
+        <div class="bg-giaydo rounded-2xl p-5 md:p-6 border border-amber-900/15 space-y-5">
+          <!-- Thanh 1: Bắc hành tạp lục -->
+          <div>
+            <div class="flex flex-wrap justify-between items-baseline gap-2 mb-1.5">
+              <span class="font-bold text-lg text-mucden">Bắc hành tạp lục (1813 – 1814)</span>
+              <span class="font-extrabold text-doson text-lg">132 bài (52,8%)</span>
+            </div>
+            <div class="w-full h-5 bg-giaydodam rounded-full overflow-hidden p-0.5 border border-doson/20">
+              <div class="h-full bg-doson rounded-full transition-all duration-700" style="width: 52.8%"></div>
+            </div>
+            <p class="text-sm md:text-base text-gray-700 mt-1.5">
+              Đỉnh cao thơ đi sứ: đồng cảm phận người nhỏ bé, tài hoa bạc mệnh và phản biện hiện thực xã hội phương Bắc.
+            </p>
+          </div>
+
+          <!-- Thanh 2: Thanh Hiên thi tập -->
+          <div>
+            <div class="flex flex-wrap justify-between items-baseline gap-2 mb-1.5">
+              <span class="font-bold text-lg text-mucden">Thanh Hiên thi tập (1786 – 1802)</span>
+              <span class="font-extrabold text-xanhcham text-lg">78 bài (31,2%)</span>
+            </div>
+            <div class="w-full h-5 bg-giaydodam rounded-full overflow-hidden p-0.5 border border-xanhcham/20">
+              <div class="h-full bg-xanhcham rounded-full transition-all duration-700" style="width: 31.2%"></div>
+            </div>
+            <p class="text-sm md:text-base text-gray-700 mt-1.5">
+              Ghi lại nỗi đau gia cảnh li tán, đói nghèo, bệnh tật và cảnh quê hương loạn li trong “mười năm gió bụi”.
+            </p>
+          </div>
+
+          <!-- Thanh 3: Nam trung tạp ngâm -->
+          <div>
+            <div class="flex flex-wrap justify-between items-baseline gap-2 mb-1.5">
+              <span class="font-bold text-lg text-mucden">Nam trung tạp ngâm (1802 – 1812)</span>
+              <span class="font-extrabold text-amber-800 text-lg">40 bài (16,0%)</span>
+            </div>
+            <div class="w-full h-5 bg-giaydodam rounded-full overflow-hidden p-0.5 border border-amber-800/20">
+              <div class="h-full bg-amber-700 rounded-full transition-all duration-700" style="width: 16.0%"></div>
+            </div>
+            <p class="text-sm md:text-base text-gray-700 mt-1.5">
+              Nỗi chán nản chốn quan trường hiểm hóc, bế tắc và niềm đau xót trước cảnh triều đại suy tàn.
+            </p>
+          </div>
+        </div>
+
+        <!-- Hành trình tư tưởng: Từ thương mình đến thương đời -->
+        <div class="bg-white rounded-2xl p-5 border border-xanhcham/20">
+          <div class="text-center mb-4">
+            <h4 class="font-serif font-bold text-lg md:text-xl text-xanhcham">
+              Hành trình tư tưởng: Từ “thương mình” đến “thương đời”
+            </h4>
+            <p class="font-serif italic text-gray-600 text-sm md:text-base mt-1">
+              “Sâu hiểm quanh co giống lòng người.” — <em>Ninh Minh giang chu hành</em>
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+            <div class="p-4 rounded-xl bg-sky-50 border border-xanhcham/20 text-center">
+              <i class="fa-solid fa-heart-crack text-2xl text-xanhcham mb-2"></i>
+              <h5 class="font-bold text-xanhcham">1. Hiểu mình, thương mình</h5>
+              <p class="text-sm text-gray-700 mt-1">Bi kịch cá nhân cô đơn, bệnh tật trong <em>Thanh Hiên thi tập</em>.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-500/20 text-center">
+              <i class="fa-solid fa-scale-unbalanced text-2xl text-amber-700 mb-2"></i>
+              <h5 class="font-bold text-amber-900">2. Thương đời, trăn trở</h5>
+              <p class="text-sm text-gray-700 mt-1">Phản tỉnh chốn quan trường, thương xót dân lành ở <em>Nam trung tạp ngâm</em>.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-red-50 border border-doson/20 text-center">
+              <i class="fa-solid fa-earth-asia text-2xl text-doson mb-2"></i>
+              <h5 class="font-bold text-doson">3. Đồng cảm nhân loại</h5>
+              <p class="text-sm text-gray-700 mt-1">Đối lập “nghe nói” – “trông thấy” để xót thương kiếp người trong <em>Bắc hành tạp lục</em>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trắc nghiệm kiểm tra kiến thức Thơ chữ Hán -->
+        <div class="bg-giaydo rounded-2xl p-5 border border-amber-900/15">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-3 py-1 rounded-lg bg-xanhcham text-white font-bold text-xs uppercase">Củng cố nhanh: Thơ chữ Hán • 1 điểm</span>
+            <span id="status-q3_han" class="text-sm font-semibold text-gray-400">Chưa hoàn thành</span>
+          </div>
+          <h4 class="font-bold text-lg text-mucden mb-3">
+            Tập thơ chữ Hán nào được Nguyễn Du sáng tác khi dẫn đầu sứ bộ đi Trung Quốc (1813 – 1814)?
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="options-q3_han">
+            <button onclick="answerMCQ('q3_han', 0)" class="mcq-btn text-left p-3.5 rounded-xl border-2 border-gray-200 bg-white hover:border-xanhcham transition flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-giaydodam font-bold flex items-center justify-center shrink-0 text-sm">A</span>
+              <span>Thanh Hiên thi tập</span>
+            </button>
+            <button onclick="answerMCQ('q3_han', 1)" class="mcq-btn text-left p-3.5 rounded-xl border-2 border-gray-200 bg-white hover:border-xanhcham transition flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-giaydodam font-bold flex items-center justify-center shrink-0 text-sm">B</span>
+              <span>Nam trung tạp ngâm</span>
+            </button>
+            <button onclick="answerMCQ('q3_han', 2)" class="mcq-btn text-left p-3.5 rounded-xl border-2 border-gray-200 bg-white hover:border-xanhcham transition flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-giaydodam font-bold flex items-center justify-center shrink-0 text-sm">C</span>
+              <span>Bắc hành tạp lục</span>
+            </button>
+            <button onclick="answerMCQ('q3_han', 3)" class="mcq-btn text-left p-3.5 rounded-xl border-2 border-gray-200 bg-white hover:border-xanhcham transition flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-giaydodam font-bold flex items-center justify-center shrink-0 text-sm">D</span>
+              <span>Đoạn trường tân thanh</span>
+            </button>
+          </div>
+          <div id="feedback-q3_han" class="hidden mt-3 p-3.5 rounded-xl text-sm md:text-base"></div>
+        </div>
+      </div>
+
+      <!-- 2. Sáng tác chữ Nôm & Kiệt tác Truyện Kiều -->
+      <div class="literary-card p-6 md:p-7 space-y-6">
+        <h3 class="font-serif text-xl md:text-2xl font-bold text-doson">
+          2. Sáng tác chữ Nôm & Kiệt tác Truyện Kiều
+        </h3>
+
+        <!-- Giới thiệu chung các sáng tác chữ Nôm -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="p-4 rounded-xl bg-giaydo border border-amber-900/15">
+            <span class="text-xs font-bold text-xanhcham uppercase">98 câu văn tế</span>
+            <h4 class="font-bold text-mucden mt-1">Văn tế sống hai cô gái Trường Lưu</h4>
+            <p class="text-sm text-gray-600 mt-1">Giàu chất trữ tình, đậm hồn dân gian xứ Nghệ.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-giaydo border border-amber-900/15">
+            <span class="text-xs font-bold text-xanhcham uppercase">48 câu lục bát</span>
+            <h4 class="font-bold text-mucden mt-1">Thác lời trai phường nón</h4>
+            <p class="text-sm text-gray-600 mt-1">Đậm đà tình quê, lời giao duyên mộc mạc mà tinh tế.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-giaydo border border-amber-900/15">
+            <span class="text-xs font-bold text-doson uppercase">184 câu song thất lục bát</span>
+            <h4 class="font-bold text-mucden mt-1">Văn chiêu hồn</h4>
+            <p class="text-sm text-gray-600 mt-1">Tiếng khóc xót thương cho mọi kiếp cô hồn không nơi nương tựa.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-red-50 border-2 border-doson/30">
+            <span class="text-xs font-bold text-doson uppercase">3.254 câu lục bát</span>
+            <h4 class="font-bold text-doson mt-1">Truyện Kiều</h4>
+            <p class="text-sm text-gray-700 mt-1">Kiệt tác số một của văn học trung đại dân tộc Việt Nam.</p>
+          </div>
+        </div>
+
+        <!-- Nguồn gốc & Vị trí Truyện Kiều -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm">
+            <h4 class="font-bold text-lg text-xanhcham mb-3">
+              <i class="fa-solid fa-seedling mr-2 text-doson"></i>Nguồn gốc đề tài, cốt truyện
+            </h4>
+            <ul class="space-y-2 text-gray-700 text-sm md:text-base list-disc pl-5">
+              <li>Tiếp thu đề tài, cốt truyện từ tiểu thuyết chương hồi <em>Kim Vân Kiều truyện</em> của Thanh Tâm Tài Nhân (Trung Quốc).</li>
+              <li>Chuyển thể sáng tạo thành hình thức <strong>truyện thơ Nôm</strong> bằng thể thơ <strong>lục bát</strong> dân tộc.</li>
+              <li>Gồm <strong>3.254 câu thơ</strong> kể về cuộc đời 15 năm lưu lạc đầy bi kịch của người con gái tài sắc Thúy Kiều.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm">
+            <h4 class="font-bold text-lg text-xanhcham mb-3">
+              <i class="fa-solid fa-trophy mr-2 text-amber-600"></i>Vị trí và sức sống bất diệt
+            </h4>
+            <ul class="space-y-2 text-gray-700 text-sm md:text-base list-disc pl-5">
+              <li>Là kiệt tác đỉnh cao của văn học trung đại Việt Nam, kết tinh tinh hoa ngôn ngữ và tâm hồn dân tộc.</li>
+              <li>Hòa nhập sâu rộng vào đời sống nhân dân, hình thành các sinh hoạt văn hóa độc đáo: <em>vịnh Kiều, lẩy Kiều, bói Kiều, đố Kiều…</em></li>
+              <li>Là nguồn cảm hứng lớn cho nhiều loại hình nghệ thuật và được dịch ra hàng chục thứ tiếng trên thế giới.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Giá trị tư tưởng: Chiều sâu chủ nghĩa nhân đạo -->
+        <div class="bg-giaydo rounded-2xl p-5 md:p-6 border border-amber-900/15">
+          <h4 class="font-serif font-bold text-lg md:text-xl text-doson mb-4">
+            Giá trị tư tưởng: Chiều sâu chủ nghĩa nhân đạo
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white p-4 rounded-xl border border-doson/20">
+              <div class="text-doson font-bold text-base mb-1"><i class="fa-solid fa-gem mr-1.5"></i>1. Tôn vinh con người</div>
+              <p class="text-sm text-gray-700">Đề cao vẻ đẹp hình thể, tài năng, trí tuệ và phẩm giá toàn diện của con người (nhất là người phụ nữ).</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-xanhcham/20">
+              <div class="text-xanhcham font-bold text-base mb-1"><i class="fa-solid fa-hand-fist mr-1.5"></i>2. Đòi quyền sống tự do</div>
+              <p class="text-sm text-gray-700">Bênh vực khát vọng tình yêu tự do, hạnh phúc lứa đôi và ước mơ công lí chính nghĩa (hình tượng Từ Hải).</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-amber-700/20">
+              <div class="text-amber-900 font-bold text-base mb-1"><i class="fa-solid fa-coins mr-1.5"></i>3. Tố cáo hiện thực</div>
+              <p class="text-sm text-gray-700">Lên án thế lực phong kiến tàn bạo và vạch trần ma lực ghê gớm của đồng tiền chà đạp lên nhân phẩm.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Giá trị nghệ thuật: 4 đột phá nghệ thuật -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 border border-xanhcham/20">
+          <h4 class="font-serif font-bold text-lg md:text-xl text-xanhcham mb-4">
+            Giá trị nghệ thuật: 4 đột phá thi pháp của Truyện Kiều
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-xl bg-sky-50/70 border border-xanhcham/15">
+              <h5 class="font-bold text-xanhcham">1. Cải biến kết cấu</h5>
+              <p class="text-sm text-gray-700 mt-1">Phá vỡ màn đoàn viên khuôn sáo thông thường: biến đoàn tụ thành bi kịch tâm lí <em>“đem tình cầm sắt đổi ra cầm kì”</em>.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-sky-50/70 border border-xanhcham/15">
+              <h5 class="font-bold text-xanhcham">2. Khám phá “con người bên trong”</h5>
+              <p class="text-sm text-gray-700 mt-1">Bậc thầy của nghệ thuật độc thoại nội tâm và bút pháp tả cảnh ngụ tình tinh tế.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-sky-50/70 border border-xanhcham/15">
+              <h5 class="font-bold text-xanhcham">3. Xây dựng nhân vật đa diện</h5>
+              <p class="text-sm text-gray-700 mt-1">Các nhân vật như Hoạn Thư, Thúc Sinh vượt khỏi khuôn mẫu thiện – ác đơn giản, mang tính cách phức tạp, chân thực.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-sky-50/70 border border-xanhcham/15">
+              <h5 class="font-bold text-xanhcham">4. Đỉnh cao ngôn ngữ dân tộc</h5>
+              <p class="text-sm text-gray-700 mt-1">Kết hợp nhuần nhuyễn giữa điển cố bác học với khẩu ngữ đời thường, thành ngữ, tục ngữ dân gian.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danh ngôn đánh giá Nguyễn Du -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-gradient-to-b from-giaydo to-white border border-amber-900/15">
+            <i class="fa-solid fa-quote-left text-doson/40 text-2xl"></i>
+            <p class="font-serif italic text-gray-800 text-sm md:text-base my-2">
+              “Truyện Kiều là tiếng nói hiểu đời.”
+            </p>
+            <div class="text-xs font-bold text-doson">— Cao Bá Quát</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-gradient-to-b from-giaydo to-white border border-amber-900/15">
+            <i class="fa-solid fa-quote-left text-doson/40 text-2xl"></i>
+            <p class="font-serif italic text-gray-800 text-sm md:text-base my-2">
+              “Lời văn tả ra hình như máu chảy trên đầu ngọn bút, nước mắt thấm trên tờ giấy… Con mắt trông thấu cả sáu cõi, tấm lòng nghĩ suốt cả ngàn đời.”
+            </p>
+            <div class="text-xs font-bold text-doson">— Mộng Liên Đường chủ nhân</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-gradient-to-b from-giaydo to-white border border-amber-900/15">
+            <i class="fa-solid fa-quote-left text-doson/40 text-2xl"></i>
+            <p class="font-serif italic text-gray-800 text-sm md:text-base my-2">
+              “Nguyễn Du viết Kiều đất nước hóa thành văn.”
+            </p>
+            <div class="text-xs font-bold text-doson">— Chế Lan Viên</div>
+          </div>
+        </div>
+
+        <!-- Củng cố nhanh: Bài tập điền khuyết 3 câu (Chặng 3) -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 border-2 border-doson/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-lg bg-doson text-white font-bold text-sm">
+              <i class="fa-solid fa-key mr-1"></i>Củng cố nhanh: Giải mã sáng tạo trong Truyện Kiều (3 điểm)
+            </span>
+            <span id="status-fill2" class="text-sm font-semibold text-gray-400">0/3 câu đúng</span>
+          </div>
+
+          <!-- Từ gợi ý -->
+          <div class="p-3.5 rounded-xl bg-giaydo border border-amber-900/15 mb-4 flex flex-wrap items-center gap-2">
+            <span class="text-sm font-bold text-doson mr-1">Từ gợi ý:</span>
+            <span class="px-3 py-1 rounded-lg bg-white border border-gray-300 text-sm font-semibold shadow-sm">Kim Vân Kiều truyện</span>
+            <span class="px-3 py-1 rounded-lg bg-white border border-gray-300 text-sm font-semibold shadow-sm">cầm kì</span>
+            <span class="px-3 py-1 rounded-lg bg-white border border-gray-300 text-sm font-semibold shadow-sm">con người bên trong</span>
+            <span class="px-3 py-1 rounded-lg bg-white border border-gray-300 text-sm font-semibold shadow-sm">lục bát</span>
+          </div>
+
+          <div class="space-y-4 text-base md:text-lg">
+            <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex flex-wrap items-center gap-2">
+              <span>1. Cốt truyện cải biến sáng tạo từ tiểu thuyết</span>
+              <select id="fill2_q1" class="px-3 py-1.5 rounded-lg border-2 border-doson/40 bg-white font-bold text-doson focus:outline-none focus:border-xanhcham">
+                <option value="">-- Chọn từ --</option>
+                <option value="Kim Vân Kiều truyện">Kim Vân Kiều truyện</option>
+                <option value="cầm kì">cầm kì</option>
+                <option value="con người bên trong">con người bên trong</option>
+                <option value="lục bát">lục bát</option>
+              </select>
+              <span>.</span>
+              <span id="icon-fill2_q1" class="ml-auto"></span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex flex-wrap items-center gap-2">
+              <span>2. Kết thúc phá vỡ khuôn sáo: “đem tình cầm sắt đổi ra</span>
+              <select id="fill2_q2" class="px-3 py-1.5 rounded-lg border-2 border-doson/40 bg-white font-bold text-doson focus:outline-none focus:border-xanhcham">
+                <option value="">-- Chọn từ --</option>
+                <option value="Kim Vân Kiều truyện">Kim Vân Kiều truyện</option>
+                <option value="cầm kì">cầm kì</option>
+                <option value="con người bên trong">con người bên trong</option>
+                <option value="lục bát">lục bát</option>
+              </select>
+              <span>”.</span>
+              <span id="icon-fill2_q2" class="ml-auto"></span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex flex-wrap items-center gap-2">
+              <span>3. Đỉnh cao thi pháp nhân vật là khám phá “</span>
+              <select id="fill2_q3" class="px-3 py-1.5 rounded-lg border-2 border-doson/40 bg-white font-bold text-doson focus:outline-none focus:border-xanhcham">
+                <option value="">-- Chọn từ --</option>
+                <option value="Kim Vân Kiều truyện">Kim Vân Kiều truyện</option>
+                <option value="cầm kì">cầm kì</option>
+                <option value="con người bên trong">con người bên trong</option>
+                <option value="lục bát">lục bát</option>
+              </select>
+              <span>”.</span>
+              <span id="icon-fill2_q3" class="ml-auto"></span>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <button onclick="checkFill2()" class="px-5 py-2.5 rounded-xl bg-doson text-white font-bold hover:bg-dosonlight transition shadow">
+              <i class="fa-solid fa-check-double mr-1.5"></i>Kiểm tra đáp án
+            </button>
+            <span id="feedback-fill2" class="text-sm md:text-base font-semibold"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Điều hướng Chặng 3 -->
+      <div class="flex flex-wrap justify-between gap-3 pt-2">
+        <button onclick="switchStage(2)" class="px-5 py-3 rounded-xl bg-white border border-gray-300 text-gray-700 font-bold hover:bg-gray-100 transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Quay lại Chặng 2</span>
+        </button>
+        <button onclick="switchStage(4)" class="px-6 py-3 rounded-xl bg-xanhcham text-white font-bold hover:bg-xanhchamlight transition shadow-md flex items-center gap-2">
+          <span>Tiếp tục sang Chặng 4: Luyện tập viết</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHẶNG 4: LUYỆN TẬP VIẾT TẠI NHÀ                           -->
+    <!-- ========================================================= -->
+    <section id="stage-4" class="stage-section hidden fade-in space-y-6">
+      <!-- Banner Chặng 4 -->
+      <div class="rounded-2xl bg-gradient-to-br from-xanhcham to-[#1A3F4B] text-white p-6 md:p-8 shadow-lg relative overflow-hidden">
+        <div class="relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold uppercase tracking-wider mb-2">
+            Chặng 04 • Luyện tập viết tại nhà (Thang 10 điểm Rubric)
+          </span>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold mb-2">
+            Thực hành viết đoạn văn nghị luận văn học (15 phút)
+          </h2>
+          <p class="text-sky-100/90 text-base md:text-lg max-w-3xl">
+            Rèn luyện năng lực tạo lập đoạn văn nghị luận ngắn gọn, súc tích, kết hợp lí lẽ sắc bén với dẫn chứng thơ đắt giá về chủ nghĩa nhân đạo của Nguyễn Du.
+          </p>
+        </div>
+        <i class="fa-solid fa-pen-fancy text-white/10 text-8xl absolute -bottom-3 right-5"></i>
+      </div>
+
+      <!-- Đề bài & Đồng hồ đếm ngược 15 phút -->
+      <div class="literary-card p-6 md:p-7 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-gray-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-doson">Đề bài luyện tập</span>
+            <h3 class="font-bold text-lg md:text-xl text-mucden mt-1">
+              Viết đoạn văn nghị luận (khoảng 150 – 200 chữ) bàn về nét độc đáo trong chủ nghĩa nhân đạo của Nguyễn Du.
+            </h3>
+            <p class="text-sm text-gray-600 mt-1">
+              <strong>Trọng tâm:</strong> Phân tích sâu kèm dẫn chứng thơ tiêu biểu (trong <em>Truyện Kiều</em> hoặc thơ chữ Hán).
+            </p>
+          </div>
+
+          <!-- Bộ đếm thời gian 15 phút -->
+          <div class="bg-giaydo border-2 border-doson/30 rounded-2xl p-4 flex items-center gap-4 shrink-0">
+            <div>
+              <div class="text-xs font-bold uppercase text-gray-500">Thời gian làm bài</div>
+              <div id="timer-display" class="font-mono text-2xl md:text-3xl font-extrabold text-doson">15:00</div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <button onclick="toggleTimer()" id="timer-btn" class="px-3.5 py-1.5 rounded-lg bg-doson text-white text-xs font-bold hover:bg-dosonlight transition">
+                <i class="fa-solid fa-play mr-1"></i>Bắt đầu
+              </button>
+              <button onclick="resetTimer()" class="px-3.5 py-1 rounded-lg bg-white border border-gray-300 text-gray-700 text-xs font-semibold hover:bg-gray-100 transition">
+                Đặt lại 15p
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nút bật/tắt gợi ý dàn ý -->
+        <div>
+          <button onclick="toggleElement('writing-outline')" class="px-4 py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-sm hover:bg-amber-200 transition flex items-center gap-2">
+            <i class="fa-solid fa-lightbulb text-amber-600"></i>
+            <span>Xem / Ẩn Gợi ý dàn ý đoạn văn 150 – 200 chữ</span>
+          </button>
+          <div id="writing-outline" class="hidden mt-3 p-4 rounded-xl bg-giaydo border border-amber-900/15 text-sm md:text-base space-y-2">
+            <p><strong>1. Mở đoạn (1–2 câu):</strong> Giới thiệu tác giả Nguyễn Du và khẳng định chủ nghĩa nhân đạo độc đáo, sâu sắc trong sáng tác của ông.</p>
+            <p><strong>2. Thân đoạn (4–6 câu):</strong></p>
+            <ul class="list-disc pl-6 space-y-1 text-gray-700">
+              <li><em>Chỉ ra nét độc đáo:</em> Không chỉ thương cảm chung chung mà đi sâu vào bi kịch tinh thần, bênh vực quyền sống, quyền yêu tự do và phẩm giá của người phụ nữ tài hoa bạc mệnh; đồng thời mở rộng thành nỗi đau nhân thế phổ quát.</li>
+              <li><em>Lí giải nguyên nhân:</em> Bắt nguồn từ trái tim “nghĩ suốt cả ngàn đời”, vốn sống phong phú qua “mười năm gió bụi” và thiên tài nghệ thuật thấu hiểu “con người bên trong”.</li>
+              <li><em>Dẫn chứng thơ chọn lọc:</em> Trích dẫn ngắn gọn (VD: <em>“Đau đớn thay phận đàn bà / Lời rằng bạc mệnh cũng là lời chung”</em> hoặc nỗi thương người qua tiếng đàn Kiều, qua <em>Độc Tiểu Thanh kí</em>).</li>
+            </ul>
+            <p><strong>3. Kết đoạn (1–2 câu):</strong> Đánh giá tầm vóc vượt thời đại và sức sống bất diệt của tư tưởng nhân đạo Nguyễn Du.</p>
+          </div>
+        </div>
+
+        <!-- Khung soạn thảo có bộ đếm từ tự động -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <label for="essay-input" class="font-bold text-xanhcham">Bài viết của em (Tự động lưu khi gõ):</label>
+            <div class="flex items-center gap-3 text-sm">
+              <span id="word-count-badge" class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 font-bold">
+                Số từ: 0 / 150–200 chữ
+              </span>
+            </div>
+          </div>
+          <textarea id="essay-input" rows="8" oninput="handleEssayInput()" placeholder="Viết đoạn văn nghị luận của em tại đây (đảm bảo hình thức một đoạn văn hoàn chỉnh, không xuống dòng tách đoạn, dung lượng khoảng 150 - 200 chữ)..." class="w-full p-4 rounded-2xl border-2 border-gray-300 bg-white text-base md:text-lg leading-relaxed focus:outline-none focus:border-xanhcham"></textarea>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-gray-500"><i class="fa-solid fa-circle-info mr-1"></i>Mẹo: Đạt tối thiểu 120 từ để hệ thống ghi nhận hoàn thành nhiệm vụ viết.</span>
+            <button onclick="copyEssaySubmission()" class="px-5 py-2.5 rounded-xl bg-xanhcham text-white font-bold hover:bg-xanhchamlight transition shadow flex items-center gap-2 text-sm md:text-base">
+              <i class="fa-solid fa-copy"></i>
+              <span>Sao chép bài viết nộp giáo viên</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bảng Rubric tự đánh giá thang điểm 10 -->
+        <div class="pt-4 border-t border-gray-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h4 class="font-serif font-bold text-lg md:text-xl text-doson">
+                Bảng Rubric tự đánh giá đoạn văn (Thang điểm 10)
+              </h4>
+              <p class="text-sm text-gray-600">Hãy đọc lại bài viết của mình và tự chấm điểm trung thực theo các tiêu chí chuẩn sau:</p>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-doson text-white font-extrabold text-lg shadow">
+              Tổng điểm Rubric: <span id="rubric-total-display">0</span> / 10 điểm
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse border border-gray-200 rounded-xl overflow-hidden text-sm md:text-base">
+              <thead>
+                <tr class="bg-giaydodam text-mucden font-bold">
+                  <th class="p-3 border border-gray-200 w-36">Tiêu chí</th>
+                  <th class="p-3 border border-gray-200">Mô tả tiêu chí đánh giá</th>
+                  <th class="p-3 border border-gray-200 w-24 text-center">Tối đa</th>
+                  <th class="p-3 border border-gray-200 w-36 text-center">Tự chấm</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200 bg-white">
+                <tr>
+                  <td class="p-3 border border-gray-200 font-bold text-xanhcham">1. Hình thức</td>
+                  <td class="p-3 border border-gray-200">Đảm bảo hình thức một đoạn văn hoàn chỉnh và dung lượng khoảng 150 – 200 chữ.</td>
+                  <td class="p-3 border border-gray-200 text-center font-bold">0,5</td>
+                  <td class="p-3 border border-gray-200 text-center">
+                    <select id="rubric-c1" onchange="updateRubricScore()" class="px-2.5 py-1.5 rounded-lg border border-gray-300 font-bold text-doson bg-giaydo">
+                      <option value="0">0 điểm</option>
+                      <option value="0.25">0,25 điểm</option>
+                      <option value="0.5">0,5 điểm</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 border border-gray-200 font-bold text-xanhcham" rowspan="5">2. Nội dung<br/><span class="text-xs font-normal text-gray-500">(Tổng 8,0 điểm)</span></td>
+                  <td class="p-3 border border-gray-200">• Chỉ ra đúng nét độc đáo trong chủ nghĩa nhân đạo của Nguyễn Du.</td>
+                  <td class="p-3 border border-gray-200 text-center font-bold">2,0</td>
+                  <td class="p-3 border border-gray-200 text-center">
+                    <select id="rubric-c2a" onchange="updateRubricScore()" class="px-2.5 py-1.5 rounded-lg border border-gray-300 font-bold text-doson bg-giaydo">
+                      <option value="0">0 điểm</option>
+                      <option value="1">1,0 điểm</option>
+                      <option value="1.5">1,5 điểm</option>
+                      <option value="2">2,0 điểm</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 border border-gray-200">• Lí giải được điều tạo nên nét độc đáo ấy là gì (tâm hồn, thời đại, nghệ thuật).</td>
+                  <td class="p-3 border border-gray-200 text-center font-bold">2,0</td>
+                  <td class="p-3 border border-gray-200 text-center">
+                    <select id="rubric-c2b" onchange="updateRubricScore()" class="px-2.5 py-1.5 rounded-lg border border-gray-300 font-bold text-doson bg-giaydo">
+                      <option value="0">0 điểm</option>
+                      <option value="1">1,0 điểm</option>
+                      <option value="1.5">1,5 điểm</option>
+                      <option value="2">2,0 điểm</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 border border-gray-200">• Lí lẽ sắc bén + dẫn chứng thơ xác đáng, thuyết phục.</td>
+                  <td class="p-3 border border-gray-200 text-center font-bold">2,0</td>
+                  <td class="p-3 border border-gray-200 text-center">
+                    <select id="rubric-c2c" onchange="updateRubricScore()" class="px-2.5 py-1.5 rounded-lg border border-gray-300 font-bold text-doson bg-giaydo">
+                      <option value="0">0 điểm</option>
+                      <option value="1">1,0 điểm</option>
+                      <option value="1.5">1,5 điểm</option>
+                      <option value="2">2,0 điểm</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 border border-gray-200">• Đưa ra được những đánh giá hợp lí, sâu sắc về giá trị tư tưởng.</td>
+                  <td class="p-3 border border-gray-200 text-center font-bold">1,0</td>
+                  <td class="p-3 border border-gray-200 text-center">
+                    <select id="rubric-c2d" onchange="updateRubricScore()" class="px-2.5 py-1.5 rounded-lg border border-gray-300 font-bold text-doson bg-giaydo">
+                      <option value="0">0 điểm</option>
+                      <option value="0.5">0,5 điểm</option>
+                      <option value="1">1,0 điểm</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 border border-gray-200">• Biết mở rộng, nâng cao vấn đề (sức sống vượt thời đại).</td>
+                  <td class="p-3 border border-gray-200 text-center font-bold">1,0</td>
+                  <td class="p-3 border border-gray-200 text-center">
+                    <select id="rubric-c2e" onchange="updateRubricScore()" class="px-2.5 py-1.5 rounded-lg border border-gray-300 font-bold text-doson bg-giaydo">
+                      <option value="0">0 điểm</option>
+                      <option value="0.5">0,5 điểm</option>
+                      <option value="1">1,0 điểm</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 border border-gray-200 font-bold text-xanhcham">3. Chính tả, ngữ pháp</td>
+                  <td class="p-3 border border-gray-200">Đảm bảo chuẩn chính tả, dùng từ, đặt câu và ngữ pháp tiếng Việt.</td>
+                  <td class="p-3 border border-gray-200 text-center font-bold">0,5</td>
+                  <td class="p-3 border border-gray-200 text-center">
+                    <select id="rubric-c3" onchange="updateRubricScore()" class="px-2.5 py-1.5 rounded-lg border border-gray-300 font-bold text-doson bg-giaydo">
+                      <option value="0">0 điểm</option>
+                      <option value="0.25">0,25 điểm</option>
+                      <option value="0.5">0,5 điểm</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 border border-gray-200 font-bold text-xanhcham">4. Sáng tạo</td>
+                  <td class="p-3 border border-gray-200">Thể hiện suy nghĩ sâu sắc về vấn đề; có cách diễn đạt mới mẻ, giàu hình ảnh.</td>
+                  <td class="p-3 border border-gray-200 text-center font-bold">1,0</td>
+                  <td class="p-3 border border-gray-200 text-center">
+                    <select id="rubric-c4" onchange="updateRubricScore()" class="px-2.5 py-1.5 rounded-lg border border-gray-300 font-bold text-doson bg-giaydo">
+                      <option value="0">0 điểm</option>
+                      <option value="0.5">0,5 điểm</option>
+                      <option value="1">1,0 điểm</option>
+                    </select>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Điều hướng Chặng 4 -->
+      <div class="flex flex-wrap justify-between gap-3 pt-2">
+        <button onclick="switchStage(3)" class="px-5 py-3 rounded-xl bg-white border border-gray-300 text-gray-700 font-bold hover:bg-gray-100 transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Quay lại Chặng 3</span>
+        </button>
+        <button onclick="switchStage(5)" class="px-6 py-3 rounded-xl bg-doson text-white font-bold hover:bg-dosonlight transition shadow-md flex items-center gap-2">
+          <span>Tiếp tục sang Chặng 5: Vận dụng & Tổng kết</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHẶNG 5: VẬN DỤNG & TỔNG KẾT                              -->
+    <!-- ========================================================= -->
+    <section id="stage-5" class="stage-section hidden fade-in space-y-6">
+      <!-- Banner Chặng 5 -->
+      <div class="rounded-2xl bg-gradient-to-br from-doson to-xanhcham text-white p-6 md:p-8 shadow-lg relative overflow-hidden">
+        <div class="relative z-10">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold uppercase tracking-wider mb-2">
+            Chặng 05 • Vận dụng & Tổng kết bài học
+          </span>
+          <h2 class="font-serif text-2xl md:text-3xl font-bold mb-2">
+            Dự án Podcast & Phiếu báo cáo tổng hợp tự học
+          </h2>
+          <p class="text-amber-50/90 text-base md:text-lg max-w-3xl">
+            Vận dụng kiến thức và năng lực số để lan tỏa giá trị đích thực của Đại thi hào Nguyễn Du, đồng thời xuất báo cáo kết quả tự học gửi giáo viên.
+          </p>
+        </div>
+        <i class="fa-solid fa-podcast text-white/10 text-8xl absolute -bottom-3 right-5"></i>
+      </div>
+
+      <!-- Hướng dẫn Dự án Podcast/Video 7 ngày -->
+      <div class="literary-card p-6 md:p-7 space-y-6">
+        <div>
+          <span class="px-3 py-1 rounded-lg bg-doson/10 text-doson font-bold text-xs uppercase">Dự án vận dụng tại nhà (Thời gian: 07 ngày)</span>
+          <h3 class="font-serif text-xl md:text-2xl font-bold text-mucden mt-2">
+            Podcast / Video ngắn (3–5 phút): “Bắt mạch tin giả – Đính chính 03 lầm tưởng về Nguyễn Du và Truyện Kiều”
+          </h3>
+        </div>
+
+        <!-- 1. Mục tiêu và Yêu cầu sản phẩm -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-giaydo border border-amber-900/15">
+            <div class="font-bold text-xanhcham mb-1"><i class="fa-solid fa-users mr-1.5"></i>Hình thức tổ chức</div>
+            <p class="text-sm text-gray-700">Làm việc theo nhóm (4–6 học sinh/nhóm) trong thời gian 07 ngày tại nhà.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-giaydo border border-amber-900/15">
+            <div class="font-bold text-doson mb-1"><i class="fa-solid fa-microphone-lines mr-1.5"></i>Định dạng ấn phẩm</div>
+            <p class="text-sm text-gray-700">Podcast hoặc Video ngắn (3–5 phút) phản biện các nhận định sai lệch trên MXH hoặc lỗi “ảo giác AI”.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-giaydo border border-amber-900/15">
+            <div class="font-bold text-amber-900 mb-1"><i class="fa-solid fa-folder-open mr-1.5"></i>Hồ sơ bắt buộc đi kèm</div>
+            <p class="text-sm text-gray-700">Phụ lục thẩm định tối thiểu 03 nguồn tư liệu số theo Tam giác kiểm chứng.</p>
+          </div>
+        </div>
+
+        <!-- 2. Checklist lộ trình thực hiện 5 bước -->
+        <div class="bg-white rounded-2xl p-5 border-2 border-xanhcham/25">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h4 class="font-bold text-lg text-xanhcham">
+              <i class="fa-solid fa-list-check mr-2 text-doson"></i>Checklist lộ trình thực hiện 5 bước (Đánh dấu tiến độ chuẩn bị)
+            </h4>
+            <span id="checklist-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-xanhcham/10 text-xanhcham">0/5 bước hoàn tất</span>
+          </div>
+          <div class="space-y-2.5" id="project-checklist">
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-giaydo hover:bg-giaydodam/70 cursor-pointer transition border border-amber-900/10">
+              <input type="checkbox" onchange="saveChecklist()" class="proj-chk mt-1 w-5 h-5 accent-doson rounded" />
+              <div class="text-sm md:text-base">
+                <strong class="text-doson">Bước 1 – Phân công:</strong> Thành lập nhóm, bầu nhóm trưởng, chọn phương án. <em>(Đầu ra: Bản phân công nhiệm vụ & đề cương ý tưởng)</em>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-giaydo hover:bg-giaydodam/70 cursor-pointer transition border border-amber-900/10">
+              <input type="checkbox" onchange="saveChecklist()" class="proj-chk mt-1 w-5 h-5 accent-doson rounded" />
+              <div class="text-sm md:text-base">
+                <strong class="text-doson">Bước 2 – Tra cứu & Thẩm định sử liệu:</strong> Khai thác SGK Ngữ văn 11, Viện Văn học, thư viện số; đối chiếu độ tin cậy ≥ 03 nguồn số. <em>(Đầu ra: Bảng Phụ lục thẩm định 03 nguồn)</em>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-giaydo hover:bg-giaydodam/70 cursor-pointer transition border border-amber-900/10">
+              <input type="checkbox" onchange="saveChecklist()" class="proj-chk mt-1 w-5 h-5 accent-doson rounded" />
+              <div class="text-sm md:text-base">
+                <strong class="text-doson">Bước 3 – Xây dựng kịch bản / Bố cục:</strong> Viết kịch bản lời thoại 3 phần, phân vai dẫn chuyện và chuyên gia phản biện. <em>(Đầu ra: Kịch bản chi tiết)</em>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-giaydo hover:bg-giaydodam/70 cursor-pointer transition border border-amber-900/10">
+              <input type="checkbox" onchange="saveChecklist()" class="proj-chk mt-1 w-5 h-5 accent-doson rounded" />
+              <div class="text-sm md:text-base">
+                <strong class="text-doson">Bước 4 – Thiết kế & Sản xuất:</strong> Thu âm rõ nét, lồng nhạc nền nhẹ nhàng, cắt ghép hậu kỳ. <em>(Đầu ra: Bản nháp sản phẩm truyền thông)</em>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-giaydo hover:bg-giaydodam/70 cursor-pointer transition border border-amber-900/10">
+              <input type="checkbox" onchange="saveChecklist()" class="proj-chk mt-1 w-5 h-5 accent-doson rounded" />
+              <div class="text-sm md:text-base">
+                <strong class="text-doson">Bước 5 – Rà soát & Báo cáo:</strong> Đăng tải ấn phẩm lên không gian học tập chung của lớp. <em>(Đầu ra: Ấn phẩm hoàn thiện kèm Phụ lục nguồn)</em>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. Khung Rubric Đánh Giá Sản Phẩm Podcast (4 mức độ) -->
+        <div>
+          <h4 class="font-bold text-lg text-doson mb-3">
+            <i class="fa-solid fa-table-list mr-2"></i>Khung Rubric Đánh Giá Sản Phẩm Podcast (Thang điểm 10 – 4 mức độ)
+          </h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse border border-gray-200 rounded-xl overflow-hidden text-xs md:text-sm">
+              <thead>
+                <tr class="bg-xanhcham text-white">
+                  <th class="p-3 border border-white/20 w-40">Tiêu chí</th>
+                  <th class="p-3 border border-white/20 bg-emerald-800">Mức 4: Xuất sắc</th>
+                  <th class="p-3 border border-white/20 bg-sky-800">Mức 3: Khá</th>
+                  <th class="p-3 border border-white/20 bg-amber-800">Mức 2: Đạt</th>
+                  <th class="p-3 border border-white/20 bg-red-900">Mức 1: Chưa đạt</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200 bg-white">
+                <tr>
+                  <td class="p-3 border border-gray-200 font-bold text-doson">1. Nội dung học thuật & Tư duy phản biện (5,0đ)</td>
+                  <td class="p-3 border border-gray-200">Chỉ ra và đính chính chuẩn xác cả 03 lầm tưởng; lập luận sắc bén; trích dẫn thơ và sử liệu chính xác, đắt giá.</td>
+                  <td class="p-3 border border-gray-200">Đính chính chuẩn xác 02 lầm tưởng; có lí lẽ và dẫn chứng phù hợp, còn 1–2 chi tiết diễn giải chưa thật thuyết phục.</td>
+                  <td class="p-3 border border-gray-200">Mới giải quyết tốt 01 lầm tưởng hoặc đính chính sơ sài, thiên về kể lại SGK; ít dẫn chứng hoặc sai sót nhỏ về mốc thời gian.</td>
+                  <td class="p-3 border border-gray-200">Sai kiến thức cơ bản về cuộc đời và sáng tác; không có dẫn chứng sử liệu hoặc lệch trọng tâm đề bài.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 border border-gray-200 font-bold text-xanhcham">2. Năng lực số & Phụ lục thẩm định nguồn (2,5đ • 1.2.NC1a)</td>
+                  <td class="p-3 border border-gray-200">Đủ ≥ 03 nguồn đối chiếu đa dạng (hàn lâm/UNESCO, mạng xã hội, văn bản AI), phân tích kiểm chứng rõ ràng.</td>
+                  <td class="p-3 border border-gray-200">Đủ 03 nguồn tư liệu nhưng chưa đa dạng loại hình hoặc phần phân tích đối chiếu còn ngắn gọn.</td>
+                  <td class="p-3 border border-gray-200">Chỉ có 02 nguồn đối chiếu hoặc thiếu nguồn kiểm chứng hàn lâm chính thống.</td>
+                  <td class="p-3 border border-gray-200">Không nộp Phụ lục thẩm định nguồn hoặc chỉ liệt kê đường link, không phân tích độ tin cậy.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 border border-gray-200 font-bold text-amber-900">3. Kịch bản truyền thông & Ngôn ngữ (2,5đ)</td>
+                  <td class="p-3 border border-gray-200">Cấu trúc 3 phần cuốn hút (Mở đầu gợi tò mò – Đối thoại phản biện – Thông điệp đọng lại). Ngôn ngữ tự nhiên, sinh động, đúng 3–5 phút.</td>
+                  <td class="p-3 border border-gray-200">Ngôn ngữ dễ hiểu, đôi chỗ còn mang văn phong đọc bài viết; thời lượng chênh lệch dưới 30 giây so với quy định.</td>
+                  <td class="p-3 border border-gray-200">Diễn đạt còn khô cứng hoặc thời lượng quá ngắn / quá dài so với quy định.</td>
+                  <td class="p-3 border border-gray-200">Thiếu kịch bản rõ ràng, lời thoại lủng củng, khó theo dõi.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tổng kết bài học -->
+      <div class="rounded-2xl bg-giaydodam border-2 border-doson/30 p-6 md:p-8 text-center space-y-2">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-doson text-white mb-2 shadow">
+          <i class="fa-solid fa-feather text-xl"></i>
+        </div>
+        <h3 class="font-serif text-2xl md:text-3xl font-bold text-doson">
+          TỔNG KẾT BÀI HỌC: Đọc Nguyễn Du bằng tư duy phản biện
+        </h3>
+        <p class="font-semibold text-xanhcham text-base md:text-lg">
+          Trân trọng di sản dân tộc • Chủ động kiểm chứng thông tin trong kỉ nguyên số
+        </p>
+      </div>
+
+      <!-- PHIẾU BÁO CÁO TỔNG HỢP KẾT QUẢ TỰ HỌC GỬI GIÁO VIÊN -->
+      <div class="literary-card p-6 md:p-7 border-2 border-xanhcham shadow-xl space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-xanhcham text-white text-xs font-bold uppercase">Hồ sơ hoàn thành tự học tại nhà</span>
+            <h3 class="font-serif text-xl md:text-2xl font-bold text-xanhcham mt-1.5">
+              Phiếu báo cáo tổng hợp kết quả tự học
+            </h3>
+          </div>
+          <button onclick="copyFinalReport()" class="px-5 py-3 rounded-xl bg-doson text-white font-bold hover:bg-dosonlight transition shadow-lg flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Sao chép Phiếu báo cáo gửi Giáo viên</span>
+          </button>
+        </div>
+
+        <!-- Khung xem trước phiếu báo cáo -->
+        <div id="report-preview" class="bg-giaydo p-5 rounded-2xl border border-amber-900/20 font-sans text-sm md:text-base space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-amber-900/15">
+            <div><strong>Họ và tên học sinh:</strong> <span id="rep-name" class="text-doson font-bold">Chưa nhập</span></div>
+            <div><strong>Lớp:</strong> <span id="rep-class" class="text-xanhcham font-bold">Chưa nhập</span></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white p-3.5 rounded-xl border border-gray-200">
+              <div class="text-xs text-gray-500 font-bold uppercase">Tiến độ bài học</div>
+              <div id="rep-progress" class="text-xl font-extrabold text-xanhcham mt-1">0% (0/15 nhiệm vụ)</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-gray-200">
+              <div class="text-xs text-gray-500 font-bold uppercase">Điểm Trắc nghiệm & Điền khuyết</div>
+              <div id="rep-quiz" class="text-xl font-extrabold text-doson mt-1">0 / 15 điểm</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-gray-200">
+              <div class="text-xs text-gray-500 font-bold uppercase">Điểm Rubric Bài viết</div>
+              <div id="rep-rubric" class="text-xl font-extrabold text-amber-700 mt-1">0 / 10 điểm</div>
+            </div>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-gray-200 space-y-1.5 text-sm">
+            <div><strong>Chi tiết điểm từng chặng:</strong></div>
+            <ul class="list-disc pl-5 text-gray-700 space-y-1">
+              <li>Chặng 1 (Khởi động – Đố Kiều, Lẩy Kiều, Bẫy tin số): <strong id="rep-s1">0/3 điểm</strong></li>
+              <li>Chặng 2 (Tri thức, Tiểu sử & Thẩm định nguồn số 1.2.NC1a): <strong id="rep-s2">0/7 điểm</strong></li>
+              <li>Chặng 3 (Sự nghiệp sáng tác chữ Hán & Truyện Kiều): <strong id="rep-s3">0/4 điểm</strong></li>
+              <li>Chặng 4 (Luyện tập viết đoạn văn nghị luận 150–200 chữ): <strong id="rep-wordcount">0 từ</strong> • Tự chấm Rubric: <strong id="rep-s4">0/10 điểm</strong></li>
+              <li>Chặng 5 (Chuẩn bị Dự án Podcast 7 ngày): <strong id="rep-chk">0/5 bước</strong></li>
+            </ul>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-gray-200">
+            <div class="text-xs font-bold uppercase text-gray-500 mb-1">Trích nội dung bài viết luyện tập (Chặng 4):</div>
+            <p id="rep-essay" class="italic text-gray-700 text-sm whitespace-pre-wrap">Học sinh chưa nhập bài viết.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Điều hướng Chặng 5 -->
+      <div class="flex justify-start pt-2">
+        <button onclick="switchStage(4)" class="px-5 py-3 rounded-xl bg-white border border-gray-300 text-gray-700 font-bold hover:bg-gray-100 transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Quay lại Chặng 4</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="max-w-5xl mx-auto px-4 py-8 text-center text-sm text-gray-500 border-t border-amber-900/10 mt-8">
+    <p class="font-serif italic text-doson font-semibold mb-1">
+      “Trăm năm trong cõi người ta, Chữ tài chữ mệnh khéo là ghét nhau.”
+    </p>
+    <p>Học liệu điện tử tương tác Ngữ văn 11 • Bài 6: Tác gia Nguyễn Du</p>
+  </footer>
+
+  <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC, CHẤM ĐIỂM & LƯU TRỮ -->
+  <script>
+    // =========================================================
+    // 1. DỮ LIỆU CÂU HỎI & DÒNG THỜI GIAN
+    // =========================================================
+    const MCQ_DATA = {
+      q1_1: {
+        correct: 0,
+        explanation: 'Chính xác! Đây là lời tự vấn đầy bâng khuâng, xao xuyến của Thúy Kiều sau cuộc gặp gỡ định mệnh với Kim Trọng trong buổi du xuân tiết Thanh minh.'
+      },
+      q1_2: {
+        correct: 1,
+        explanation: 'Chính xác! Lẩy hai câu Kiều này trong ngoại giao mang thông điệp trân trọng hiện tại, vượt qua mây mù quá khứ để mở ra tương lai hòa bình, hợp tác tươi sáng.'
+      },
+      q1_3: {
+        correct: 2,
+        explanation: 'Chính xác! Nguyễn Du tiếp thu khung cốt truyện từ Thanh Tâm Tài Nhân nhưng đã tái sáng tạo toàn diện bằng tiếng Việt lục bát, chiều sâu nhân đạo và nghệ thuật miêu tả nội tâm bậc thầy.'
+      },
+      src1: {
+        correct: 0,
+        explanation: 'Đúng! Nguồn từ Viện Văn học Việt Nam và Nghị quyết 37C/Res.88 (UNESCO, 2013) là tư liệu hàn lâm, có cơ quan thẩm quyền và số hiệu xác thực.'
+      },
+      src2: {
+        correct: 1,
+        explanation: 'Đúng! Đây là tin sai lệch trên mạng xã hội: cuộc đời Nguyễn Du đầy biến cố (“mười năm gió bụi”) chứ không “êm đềm”, và UNESCO vinh danh ông năm 2013 (1765 là năm sinh).'
+      },
+      src3: {
+        correct: 1,
+        explanation: 'Đúng! Đây là lỗi “ảo giác AI”: Nguyễn Du có tên chữ là Tố Như, tên hiệu là Thanh Hiên (bị AI đảo ngược), và ông không hề làm quan lớn dưới triều Tây Sơn.'
+      },
+      q2_nc1a: {
+        correct: 1,
+        explanation: 'Chính xác! Khi gặp thông tin lịch sử – văn học gây nghi ngờ trên mạng, cần đối chiếu với SGK Ngữ văn 11 và sử liệu hàn lâm chính thống.'
+      },
+      q3_han: {
+        correct: 2,
+        explanation: 'Chính xác! “Bắc hành tạp lục” (132 bài) được Nguyễn Du sáng tác trong chuyến đi sứ Trung Quốc từ năm 1813 đến đầu năm 1814.'
+      }
+    };
+
+    const TIMELINE_DATA = [
+      {
+        year: 'Năm 1765',
+        title: 'Khởi đầu nơi kinh kỳ hoa lệ',
+        desc: 'Nguyễn Du (tên chữ là Tố Như, hiệu là Thanh Hiên) sinh tại kinh thành Thăng Long, trong dòng họ đại quý tộc Nguyễn Tiên Điền (Nghi Xuân, Hà Tĩnh). Tuổi thơ sống trong nhung lụa nhưng sớm mồ côi cả cha (năm 10 tuổi) lẫn mẹ (năm 13 tuổi).'
+      },
+      {
+        year: '1784 – 1788',
+        title: 'Biến cố thời cuộc & gia tộc',
+        desc: 'Kiêu binh nổi loạn, triều đình Lê – Trịnh sụp đổ, xã hội phong kiến rơi vào khủng hoảng trầm trọng. Gia đình đại quý tộc li tán, cuộc đời Nguyễn Du bước sang bước ngoặt đầy sóng gió.'
+      },
+      {
+        year: '1786 – 1796',
+        title: '“Mười năm gió bụi” lưu lạc',
+        desc: 'Nguyễn Du trải qua mười năm sống lưu lạc ở nhiều vùng quê Bắc Hà (Thái Bình, Thăng Long…) và về quê nhà Hà Tĩnh, nếm trải đủ cảnh đói rét, bệnh tật, cơ cực. Chính quãng đời này giúp ông thấu hiểu sâu sắc nỗi khổ của nhân dân.'
+      },
+      {
+        year: '1802 – 1813',
+        title: 'Làm quan triều Nguyễn & Chánh sứ đi Trung Hoa',
+        desc: 'Năm 1802, Nguyễn Du ra làm quan cho triều Nguyễn (từng giữ chức Cai bạ Quảng Bình, Cần Chánh điện học sĩ). Năm 1813–1814, ông được cử làm Chánh sứ sang nhà Thanh (Trung Quốc), mở rộng tầm mắt và sáng tác “Bắc hành tạp lục”.'
+      },
+      {
+        year: 'Năm 1820',
+        title: 'Qua đời tại kinh đô Huế',
+        desc: 'Năm 1820, vua Minh Mạng cử Nguyễn Du làm Chánh sứ đi Trung Quốc lần thứ hai, nhưng chưa kịp lên đường thì ông lâm bệnh nặng và qua đời tại Huế, để lại di sản văn chương bất hủ cho dân tộc và nhân loại.'
+      }
+    ];
+
+    // =========================================================
+    // 2. QUẢN LÝ TRẠNG THÁI & LOCALSTORAGE
+    // =========================================================
+    const STORAGE_KEY = 'nguvan11_nguyendu_elearning_v1';
+
+    let appState = {
+      currentStage: 1,
+      studentName: '',
+      studentClass: '',
+      mcqAnswers: {},     // { q1_1: selectedIndex, ... }
+      fill1Answers: { q1: '', q2: '', q3: '' },
+      fill1Checked: false,
+      fill2Answers: { q1: '', q2: '', q3: '' },
+      fill2Checked: false,
+      essayText: '',
+      rubric: {
+        c1: 0,
+        c2a: 0,
+        c2b: 0,
+        c2c: 0,
+        c2d: 0,
+        c2e: 0,
+        c3: 0,
+        c4: 0
+      },
+      checklist: [false, false, false, false, false]
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.error('Lỗi đọc dữ liệu lưu trữ:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Lỗi lưu dữ liệu:', e);
+      }
+      updateAllUI();
+    }
+
+    // =========================================================
+    // 3. ĐIỀU HƯỚNG 5 CHẶNG & DÒNG THỜI GIAN
+    // =========================================================
+    function switchStage(stageNum) {
+      appState.currentStage = stageNum;
+      saveState();
+
+      document.querySelectorAll('.stage-section').forEach((sec, idx) => {
+        if (idx + 1 === stageNum) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.stage-tab').forEach((btn, idx) => {
+        const num = idx + 1;
+        if (num === stageNum) {
+          btn.className = 'stage-tab shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition border bg-doson text-white border-doson shadow-md';
+        } else {
+          btn.className = 'stage-tab shrink-0 px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition border bg-white text-mucden border-amber-900/15 hover:border-doson';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectTimeline(index) {
+      const item = TIMELINE_DATA[index];
+      document.getElementById('tl-year').textContent = item.year;
+      document.getElementById('tl-title').textContent = item.title;
+      document.getElementById('tl-desc').textContent = item.desc;
+
+      document.querySelectorAll('.tl-btn').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = btn.className.replace('bg-white text-mucden border-gray-200', 'bg-doson text-white border-doson shadow');
+        } else {
+          btn.className = btn.className.replace('bg-doson text-white border-doson shadow', 'bg-white text-mucden border-gray-200');
+        }
+      });
+    }
+
+    function toggleElement(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    // =========================================================
+    // 4. XỬ LÝ TRẮC NGHIỆM & ĐIỀN KHUYẾT (THANG 15 ĐIỂM)
+    // =========================================================
+    function answerMCQ(qId, optionIndex) {
+      appState.mcqAnswers[qId] = optionIndex;
+      saveState();
+      renderMCQState(qId);
+
+      const isCorrect = optionIndex === MCQ_DATA[qId].correct;
+      if (isCorrect) {
+        showToast('Chính xác! Bạn được cộng +1 điểm.', 'success');
+      } else {
+        showToast('Chưa chính xác, hãy xem giải thích và thử chọn lại nhé!', 'warn');
+      }
+    }
+
+    function renderMCQState(qId) {
+      const selected = appState.mcqAnswers[qId];
+      const container = document.getElementById(`options-${qId}`);
+      const feedbackEl = document.getElementById(`feedback-${qId}`);
+      const statusEl = document.getElementById(`status-${qId}`);
+      if (!container || !feedbackEl) return;
+
+      const buttons = container.querySelectorAll('button');
+      const correctIdx = MCQ_DATA[qId].correct;
+
+      buttons.forEach((btn, idx) => {
+        btn.classList.remove('border-emerald-600', 'bg-emerald-50', 'border-red-500', 'bg-red-50', 'border-gray-200', 'border-gray-300');
+        if (selected === undefined) {
+          btn.classList.add('border-gray-200');
+        } else if (idx === selected) {
+          if (selected === correctIdx) {
+            btn.classList.add('border-emerald-600', 'bg-emerald-50');
+          } else {
+            btn.classList.add('border-red-500', 'bg-red-50');
+          }
+        } else {
+          btn.classList.add('border-gray-200');
+        }
+      });
+
+      if (selected !== undefined) {
+        feedbackEl.classList.remove('hidden');
+        if (selected === correctIdx) {
+          feedbackEl.className = 'mt-3 p-3.5 rounded-xl text-sm md:text-base bg-emerald-50 border border-emerald-200 text-emerald-900';
+          feedbackEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i><strong>Đúng (+1đ):</strong> ${MCQ_DATA[qId].explanation}`;
+          if (statusEl) {
+            statusEl.textContent = 'Đạt 1/1đ';
+            statusEl.className = 'text-xs sm:text-sm font-bold text-emerald-600';
+          }
+        } else {
+          feedbackEl.className = 'mt-3 p-3.5 rounded-xl text-sm md:text-base bg-red-50 border border-red-200 text-red-900';
+          feedbackEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-600 mr-1.5"></i><strong>Chưa đúng:</strong> Hãy đối chiếu lại kiến thức bài học và chọn đáp án khác nhé!`;
+          if (statusEl) {
+            statusEl.textContent = 'Chưa đúng (0đ)';
+            statusEl.className = 'text-xs sm:text-sm font-bold text-red-600';
+          }
+        }
+      } else {
+        feedbackEl.classList.add('hidden');
+        if (statusEl) {
+          statusEl.textContent = 'Chưa hoàn thành';
+          statusEl.className = 'text-xs sm:text-sm font-semibold text-gray-400';
+        }
+      }
+    }
+
+    function checkFill1() {
+      const q1 = document.getElementById('fill1_q1').value;
+      const q2 = document.getElementById('fill1_q2').value;
+      const q3 = document.getElementById('fill1_q3').value;
+
+      if (!q1 || !q2 || !q3) {
+        showToast('Em hãy chọn đầy đủ cả 3 ô trống trước khi kiểm tra nhé!', 'warn');
+        return;
+      }
+
+      appState.fill1Answers = { q1, q2, q3 };
+      appState.fill1Checked = true;
+      saveState();
+      renderFill1State();
+
+      const score = getFill1Score();
+      showToast(`Đã chấm bài điền khuyết Chặng 2: Đạt ${score}/3 điểm!`, score === 3 ? 'success' : 'warn');
+    }
+
+    function getFill1Score() {
+      let s = 0;
+      if (appState.fill1Answers.q1 === 'Chia li') s++;
+      if (appState.fill1Answers.q2 === 'Mười năm gió bụi') s++;
+      if (appState.fill1Answers.q3 === 'Tố Như') s++;
+      return s;
+    }
+
+    function renderFill1State() {
+      document.getElementById('fill1_q1').value = appState.fill1Answers.q1 || '';
+      document.getElementById('fill1_q2').value = appState.fill1Answers.q2 || '';
+      document.getElementById('fill1_q3').value = appState.fill1Answers.q3 || '';
+
+      const statusEl = document.getElementById('status-fill1');
+      const fbEl = document.getElementById('feedback-fill1');
+
+      if (!appState.fill1Checked) {
+        statusEl.textContent = '0/3 câu đúng';
+        fbEl.textContent = '';
+        ['fill1_q1', 'fill1_q2', 'fill1_q3'].forEach(id => {
+          document.getElementById(`icon-${id}`).innerHTML = '';
+        });
+        return;
+      }
+
+      const keys = { fill1_q1: 'Chia li', fill1_q2: 'Mười năm gió bụi', fill1_q3: 'Tố Như' };
+      const vals = { fill1_q1: appState.fill1Answers.q1, fill1_q2: appState.fill1Answers.q2, fill1_q3: appState.fill1Answers.q3 };
+
+      Object.keys(keys).forEach(id => {
+        const iconEl = document.getElementById(`icon-${id}`);
+        if (vals[id] === keys[id]) {
+          iconEl.innerHTML = '<span class="text-emerald-600 font-bold text-sm"><i class="fa-solid fa-circle-check"></i> Đúng</span>';
+        } else {
+          iconEl.innerHTML = `<span class="text-red-600 font-bold text-sm"><i class="fa-solid fa-circle-xmark"></i> Sai (Đáp án: ${keys[id]})</span>`;
+        }
+      });
+
+      const score = getFill1Score();
+      statusEl.textContent = `${score}/3 câu đúng (${score}đ)`;
+      statusEl.className = score === 3 ? 'text-sm font-bold text-emerald-600' : 'text-sm font-bold text-amber-700';
+      fbEl.textContent = score === 3
+        ? 'Xuất sắc! Em đã nắm vững kiến thức Tri thức Ngữ văn và Tiểu sử.'
+        : `Em đạt ${score}/3 điểm. Hãy xem gợi ý đáp án bên cạnh và sửa lại nhé!`;
+      fbEl.className = score === 3 ? 'text-sm md:text-base font-bold text-emerald-700' : 'text-sm md:text-base font-bold text-doson';
+    }
+
+    function checkFill2() {
+      const q1 = document.getElementById('fill2_q1').value;
+      const q2 = document.getElementById('fill2_q2').value;
+      const q3 = document.getElementById('fill2_q3').value;
+
+      if (!q1 || !q2 || !q3) {
+        showToast('Em hãy chọn đầy đủ cả 3 ô trống trước khi kiểm tra nhé!', 'warn');
+        return;
+      }
+
+      appState.fill2Answers = { q1, q2, q3 };
+      appState.fill2Checked = true;
+      saveState();
+      renderFill2State();
+
+      const score = getFill2Score();
+      showToast(`Đã chấm bài điền khuyết Truyện Kiều: Đạt ${score}/3 điểm!`, score === 3 ? 'success' : 'warn');
+    }
+
+    function getFill2Score() {
+      let s = 0;
+      if (appState.fill2Answers.q1 === 'Kim Vân Kiều truyện') s++;
+      if (appState.fill2Answers.q2 === 'cầm kì') s++;
+      if (appState.fill2Answers.q3 === 'con người bên trong') s++;
+      return s;
+    }
+
+    function renderFill2State() {
+      document.getElementById('fill2_q1').value = appState.fill2Answers.q1 || '';
+      document.getElementById('fill2_q2').value = appState.fill2Answers.q2 || '';
+      document.getElementById('fill2_q3').value = appState.fill2Answers.q3 || '';
+
+      const statusEl = document.getElementById('status-fill2');
+      const fbEl = document.getElementById('feedback-fill2');
+
+      if (!appState.fill2Checked) {
+        statusEl.textContent = '0/3 câu đúng';
+        fbEl.textContent = '';
+        ['fill2_q1', 'fill2_q2', 'fill2_q3'].forEach(id => {
+          document.getElementById(`icon-${id}`).innerHTML = '';
+        });
+        return;
+      }
+
+      const keys = { fill2_q1: 'Kim Vân Kiều truyện', fill2_q2: 'cầm kì', fill2_q3: 'con người bên trong' };
+      const vals = { fill2_q1: appState.fill2Answers.q1, fill2_q2: appState.fill2Answers.q2, fill2_q3: appState.fill2Answers.q3 };
+
+      Object.keys(keys).forEach(id => {
+        const iconEl = document.getElementById(`icon-${id}`);
+        if (vals[id] === keys[id]) {
+          iconEl.innerHTML = '<span class="text-emerald-600 font-bold text-sm"><i class="fa-solid fa-circle-check"></i> Đúng</span>';
+        } else {
+          iconEl.innerHTML = `<span class="text-red-600 font-bold text-sm"><i class="fa-solid fa-circle-xmark"></i> Sai (Đáp án: ${keys[id]})</span>`;
+        }
+      });
+
+      const score = getFill2Score();
+      statusEl.textContent = `${score}/3 câu đúng (${score}đ)`;
+      statusEl.className = score === 3 ? 'text-sm font-bold text-emerald-600' : 'text-sm font-bold text-amber-700';
+      fbEl.textContent = score === 3
+        ? 'Tuyệt vời! Em đã giải mã trọn vẹn những đột phá nghệ thuật của Truyện Kiều.'
+        : `Em đạt ${score}/3 điểm. Hãy xem gợi ý đáp án và sửa lại nhé!`;
+      fbEl.className = score === 3 ? 'text-sm md:text-base font-bold text-emerald-700' : 'text-sm md:text-base font-bold text-doson';
+    }
+
+    // =========================================================
+    // 5. CHẶNG 4: ĐỒNG HỒ 15 PHÚT, ĐẾM TỪ & RUBRIC THANG 10
+    // =========================================================
+    let timerSeconds = 15 * 60;
+    let timerInterval = null;
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i>Tiếp tục';
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i>Tạm dừng';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.innerHTML = '<i class="fa-solid fa-check mr-1"></i>Hết giờ';
+            showToast('Đã hết 15 phút luyện tập viết! Hãy rà soát lại đoạn văn và tự chấm điểm Rubric nhé.', 'warn');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 15 * 60;
+      updateTimerDisplay();
+      document.getElementById('timer-btn').innerHTML = '<i class="fa-solid fa-play mr-1"></i>Bắt đầu';
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+      const secs = (timerSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+    }
+
+    function countWords(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return 0;
+      return trimmed.split(/\s+/).length;
+    }
+
+    function handleEssayInput() {
+      const text = document.getElementById('essay-input').value;
+      appState.essayText = text;
+      saveState();
+    }
+
+    function updateRubricScore() {
+      appState.rubric = {
+        c1: parseFloat(document.getElementById('rubric-c1').value) || 0,
+        c2a: parseFloat(document.getElementById('rubric-c2a').value) || 0,
+        c2b: parseFloat(document.getElementById('rubric-c2b').value) || 0,
+        c2c: parseFloat(document.getElementById('rubric-c2c').value) || 0,
+        c2d: parseFloat(document.getElementById('rubric-c2d').value) || 0,
+        c2e: parseFloat(document.getElementById('rubric-c2e').value) || 0,
+        c3: parseFloat(document.getElementById('rubric-c3').value) || 0,
+        c4: parseFloat(document.getElementById('rubric-c4').value) || 0
+      };
+      saveState();
+    }
+
+    function getTotalRubricScore() {
+      const r = appState.rubric;
+      const sum = r.c1 + r.c2a + r.c2b + r.c2c + r.c2d + r.c2e + r.c3 + r.c4;
+      return Math.round(sum * 100) / 100;
+    }
+
+    // =========================================================
+    // 6. CHẶNG 5: CHECKLIST DỰ ÁN & SAO CHÉP BÁO CÁO
+    // =========================================================
+    function saveChecklist() {
+      const boxes = document.querySelectorAll('.proj-chk');
+      appState.checklist = Array.from(boxes).map(b => b.checked);
+      saveState();
+    }
+
+    function saveStudentInfo() {
+      appState.studentName = document.getElementById('student-name').value;
+      appState.studentClass = document.getElementById('student-class').value;
+      saveState();
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('Không thể tự động sao chép, em hãy bôi đen và nhấn Ctrl+C nhé!', 'warn');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyEssaySubmission() {
+      const name = appState.studentName.trim() || 'Chưa nhập tên';
+      const cls = appState.studentClass.trim() || 'Chưa nhập lớp';
+      const words = countWords(appState.essayText);
+      const rubricScore = getTotalRubricScore();
+
+      if (words === 0) {
+        showToast('Em chưa viết nội dung đoạn văn để sao chép!', 'warn');
+        return;
+      }
+
+      const content = `BÀI LUYỆN TẬP VIẾT NGỮ VĂN 11 – BÀI 6: TÁC GIA NGUYỄN DU
+Học sinh: ${name} | Lớp: ${cls}
+Đề bài: Viết đoạn văn nghị luận (150–200 chữ) bàn về nét độc đáo trong chủ nghĩa nhân đạo của Nguyễn Du.
+Dung lượng: ${words} từ | Điểm tự đánh giá Rubric: ${rubricScore}/10 điểm
+--------------------------------------------------
+${appState.essayText.trim()}`;
+
+      copyTextFallback(content, 'Đã sao chép bài viết kèm điểm Rubric vào bộ nhớ tạm!');
+    }
+
+    function copyFinalReport() {
+      const scores = calculateScores();
+      const name = appState.studentName.trim() || 'Chưa nhập tên';
+      const cls = appState.studentClass.trim() || 'Chưa nhập lớp';
+      const chkDone = appState.checklist.filter(Boolean).length;
+      const words = countWords(appState.essayText);
+
+      const reportText = `PHIẾU BÁO CÁO KẾT QUẢ TỰ HỌC E-LEARNING
+Môn: Ngữ văn 11 – Bài 6: Tác gia Nguyễn Du
+Họ và tên học sinh: ${name} | Lớp: ${cls}
+==================================================
+1. TIẾN ĐỘ HOÀN THÀNH: ${scores.percent}% (${scores.completedTasks}/15 nhiệm vụ)
+2. ĐIỂM TRẮC NGHIỆM & ĐIỀN KHUYẾT: ${scores.totalQuiz}/15 điểm
+   - Chặng 1 (Khởi động – Đố Kiều, Lẩy Kiều, Bẫy tin số): ${scores.s1}/3 điểm
+   - Chặng 2 (Tri thức, Tiểu sử & Thẩm định nguồn 1.2.NC1a): ${scores.s2}/7 điểm
+   - Chặng 3 (Sự nghiệp sáng tác chữ Hán & Truyện Kiều): ${scores.s3}/4 điểm
+3. ĐIỂM TỰ ĐÁNH GIÁ RUBRIC BÀI VIẾT: ${scores.rubricTotal}/10 điểm
+   - Dung lượng bài viết: ${words} từ
+4. TIẾN ĐỘ DỰ ÁN PODCAST 7 NGÀY: Đã chuẩn bị ${chkDone}/5 bước
+==================================================
+NỘI DUNG ĐOẠN VĂN LUYỆN TẬP (CHẶNG 4):
+${appState.essayText.trim() || '(Chưa nhập bài viết)'}`;
+
+      copyTextFallback(reportText, 'Đã sao chép Phiếu báo cáo tổng hợp! Em có thể dán (Ctrl+V) gửi Giáo viên ngay.');
+    }
+
+    // =========================================================
+    // 7. TÍNH TOÁN ĐIỂM SỐ & CẬP NHẬT TOÀN BỘ GIAO DIỆN
+    // =========================================================
+    function calculateScores() {
+      const isRight = (qId) => appState.mcqAnswers[qId] === MCQ_DATA[qId].correct ? 1 : 0;
+
+      // Chặng 1: 3 câu MCQ (3 điểm)
+      const s1 = isRight('q1_1') + isRight('q1_2') + isRight('q1_3');
+
+      // Chặng 2: 3 câu điền khuyết (3 điểm) + 3 nguồn thẩm định (3 điểm) + 1 câu 1.2.NC1a (1 điểm) = 7 điểm
+      const fill1 = getFill1Score();
+      const s2Sources = isRight('src1') + isRight('src2') + isRight('src3');
+      const s2Nc1a = isRight('q2_nc1a');
+      const s2 = fill1 + s2Sources + s2Nc1a;
+
+      // Chặng 3: 1 câu thơ Hán (1 điểm) + 3 câu điền khuyết Kiều (3 điểm) = 4 điểm
+      const s3Han = isRight('q3_han');
+      const fill2 = getFill2Score();
+      const s3 = s3Han + fill2;
+
+      // Tổng điểm trắc nghiệm & điền khuyết (thang 15: 3 + 7 + 4 = 14 câu chuẩn + 1 điểm thưởng hoàn thành đủ các chặng = 15đ)
+      const rawQuiz = s1 + s2 + s3;
+      const bonus = (rawQuiz === 14) ? 1 : 0;
+      const totalQuiz = rawQuiz + bonus;
+
+      // Chặng 4: Viết đoạn văn (>= 120 từ tính hoàn thành nhiệm vụ viết)
+      const words = countWords(appState.essayText);
+      const s4Task = words >= 120 ? 1 : 0;
+
+      const completedTasks = rawQuiz + s4Task;
+      const percent = Math.round((completedTasks / 15) * 100);
+      const rubricTotal = getTotalRubricScore();
+
+      return { s1, s2, s3, rawQuiz, totalQuiz, s4Task, completedTasks, percent, rubricTotal };
+    }
+
+    function updateAllUI() {
+      const scores = calculateScores();
+
+      // Header scores & progress
+      document.getElementById('header-quiz-score').textContent = scores.totalQuiz;
+      document.getElementById('header-rubric-score').textContent = scores.rubricTotal;
+      document.getElementById('progress-percent').textContent = `${scores.percent}% (${scores.completedTasks}/15 nhiệm vụ)`;
+      document.getElementById('progress-bar').style.width = `${scores.percent}%`;
+
+      // Stage badges
+      document.getElementById('badge-stage-1').textContent = `${scores.s1}/3`;
+      document.getElementById('badge-stage-2').textContent = `${scores.s2}/7`;
+      document.getElementById('badge-stage-3').textContent = `${scores.s3}/4`;
+      document.getElementById('badge-stage-4').textContent = `${scores.s4Task}/1`;
+
+      // Student info
+      document.getElementById('student-name').value = appState.studentName || '';
+      document.getElementById('student-class').value = appState.studentClass || '';
+
+      // Render all MCQs
+      Object.keys(MCQ_DATA).forEach(qId => renderMCQState(qId));
+
+      // Render Fill-in-the-blanks
+      renderFill1State();
+      renderFill2State();
+
+      // Essay & word count
+      const essayEl = document.getElementById('essay-input');
+      if (essayEl.value !== appState.essayText) {
+        essayEl.value = appState.essayText || '';
+      }
+      const words = countWords(appState.essayText);
+      const wcBadge = document.getElementById('word-count-badge');
+      wcBadge.textContent = `Số từ: ${words} / 150–200 chữ`;
+      if (words >= 150 && words <= 220) {
+        wcBadge.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold';
+      } else if (words > 0) {
+        wcBadge.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold';
+      } else {
+        wcBadge.className = 'px-3 py-1 rounded-full bg-gray-100 text-gray-700 font-bold';
+      }
+
+      // Rubric selects & total
+      document.getElementById('rubric-c1').value = appState.rubric.c1;
+      document.getElementById('rubric-c2a').value = appState.rubric.c2a;
+      document.getElementById('rubric-c2b').value = appState.rubric.c2b;
+      document.getElementById('rubric-c2c').value = appState.rubric.c2c;
+      document.getElementById('rubric-c2d').value = appState.rubric.c2d;
+      document.getElementById('rubric-c2e').value = appState.rubric.c2e;
+      document.getElementById('rubric-c3').value = appState.rubric.c3;
+      document.getElementById('rubric-c4').value = appState.rubric.c4;
+      document.getElementById('rubric-total-display').textContent = scores.rubricTotal;
+
+      // Project checklist
+      const boxes = document.querySelectorAll('.proj-chk');
+      boxes.forEach((b, i) => {
+        b.checked = !!appState.checklist[i];
+      });
+      const chkDone = appState.checklist.filter(Boolean).length;
+      document.getElementById('checklist-count').textContent = `${chkDone}/5 bước hoàn tất`;
+
+      // Final Report Preview
+      document.getElementById('rep-name').textContent = appState.studentName.trim() || 'Chưa nhập';
+      document.getElementById('rep-class').textContent = appState.studentClass.trim() || 'Chưa nhập';
+      document.getElementById('rep-progress').textContent = `${scores.percent}% (${scores.completedTasks}/15 nhiệm vụ)`;
+      document.getElementById('rep-quiz').textContent = `${scores.totalQuiz} / 15 điểm`;
+      document.getElementById('rep-rubric').textContent = `${scores.rubricTotal} / 10 điểm`;
+      document.getElementById('rep-s1').textContent = `${scores.s1}/3 điểm`;
+      document.getElementById('rep-s2').textContent = `${scores.s2}/7 điểm`;
+      document.getElementById('rep-s3').textContent = `${scores.s3}/4 điểm`;
+      document.getElementById('rep-wordcount').textContent = `${words} từ`;
+      document.getElementById('rep-s4').textContent = `${scores.rubricTotal}/10 điểm`;
+      document.getElementById('rep-chk').textContent = `${chkDone}/5 bước`;
+      document.getElementById('rep-essay').textContent = appState.essayText.trim() || 'Học sinh chưa nhập bài viết.';
+    }
+
+    // =========================================================
+    // 8. THÔNG BÁO TOAST & MODAL ĐẶT LẠI
+    // =========================================================
+    let toastTimeout = null;
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-box');
+      const icon = document.getElementById('toast-icon');
+      const text = document.getElementById('toast-message');
+
+      text.textContent = msg;
+      if (type === 'success') {
+        box.className = 'fixed bottom-5 right-5 z-50 max-w-sm rounded-xl bg-xanhcham text-white px-5 py-4 shadow-2xl border border-white/20 transition-all duration-300';
+        icon.className = 'fa-solid fa-circle-check text-xl text-emerald-300 mt-0.5';
+      } else {
+        box.className = 'fixed bottom-5 right-5 z-50 max-w-sm rounded-xl bg-doson text-white px-5 py-4 shadow-2xl border border-white/20 transition-all duration-300';
+        icon.className = 'fa-solid fa-circle-exclamation text-xl text-amber-300 mt-0.5';
+      }
+
+      box.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3500);
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetAll() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = {
+        currentStage: 1,
+        studentName: '',
+        studentClass: '',
+        mcqAnswers: {},
+        fill1Answers: { q1: '', q2: '', q3: '' },
+        fill1Checked: false,
+        fill2Answers: { q1: '', q2: '', q3: '' },
+        fill2Checked: false,
+        essayText: '',
+        rubric: { c1: 0, c2a: 0, c2b: 0, c2c: 0, c2d: 0, c2e: 0, c3: 0, c4: 0 },
+        checklist: [false, false, false, false, false]
+      };
+      resetTimer();
+      closeResetModal();
+      switchStage(1);
+      updateAllUI();
+      showToast('Đã đặt lại toàn bộ bài học về trạng thái ban đầu!', 'success');
+    }
+
+    // Khởi tạo ứng dụng khi tải trang
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      switchStage(appState.currentStage || 1);
+      updateAllUI();
+    });
+  </script>
+</body>
+</html>
